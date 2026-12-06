@@ -8,6 +8,10 @@
 
 ![HIRA Nonpay 아키텍처. HIRA Open API에서 수집기를 거쳐 MySQL에 적재하고 조회 서버가 ACTIVE 데이터를 브라우저에 제공하는 흐름](docs/architecture.png)
 
+## ERD
+
+![HIRA Nonpay ERD](docs/erd.png)
+
 ## 기술 스택
 
 | 구분 | 기술 | 프로젝트에서의 역할 |
