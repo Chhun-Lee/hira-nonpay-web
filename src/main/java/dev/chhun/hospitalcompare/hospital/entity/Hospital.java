@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.LocalDate;
@@ -14,10 +15,15 @@ import java.time.LocalDate;
  * <p>
  * 적재는 collector의 JDBC batch upsert가 맡으므로 생성자를 열어 두지 않는다.
  * 엔티티는 테이블 정의(ddl-auto=update)와 조회에 쓴다.
+ * <p>
+ * 유니크 키 (ykiho, snapshot_id)는 upsert와 ykiho 조인(비급여 가격·상세)에 쓴다.
+ * (snapshot_id, latitude, longitude) 인덱스는 반경 검색의 바운딩 박스용이다. 위도 범위까지 B+Tree 범위를 좁히고
+ * 경도는 같은 인덱스 안에서 ICP로 거른다(ADR-003, EXP-003).
  */
 @Entity
 @Table(uniqueConstraints = @UniqueConstraint(
-		name = "uk_hospital_ykiho_snapshot", columnNames = {"ykiho", "snapshot_id"}))
+		name = "uk_hospital_ykiho_snapshot", columnNames = {"ykiho", "snapshot_id"}),
+		indexes = @Index(name = "idx_hospital_snapshot_lat_lng", columnList = "snapshot_id, latitude, longitude"))
 public class Hospital {
 
 	@Id

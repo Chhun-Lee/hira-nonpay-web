@@ -1,0 +1,231 @@
+phase,group,query,rep,explain_root_ms,plain_ms,access,filter_order
+before,location,gangnam-1km-base,1,74.5,74.451,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-base,2,76.0,72.049,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-base,3,74.3,70.291,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-base,4,75.6,71.771,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-base,5,76.6,71.107,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-clcd,1,60.2,57.695,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-clcd,2,61.0,55.639,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-clcd,3,59.5,56.653,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-clcd,4,59.9,54.701,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-clcd,5,59.5,55.067,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-opennow,1,74.3,70.171,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-1km-opennow,2,73.3,68.615,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-1km-opennow,3,74.2,67.781,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-1km-opennow,4,74.2,67.298,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-1km-opennow,5,74.0,67.891,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-1km-price-HE1110000,1,7.36,6.676,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-price-HE1110000,2,6.95,6.6,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-price-HE1110000,3,6.64,6.075,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-price-HE1110000,4,6.65,6.316,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-price-HE1110000,5,6.87,6.04,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-price-PDZ010000,1,33.8,33.102,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-price-PDZ010000,2,25.7,24.636,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-price-PDZ010000,3,25.8,24.264,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-price-PDZ010000,4,25.4,24.926,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-1km-price-PDZ010000,5,25.7,23.238,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-base,1,118.0,115.395,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-base,2,122.0,116.865,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-base,3,119.0,113.915,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-base,4,122.0,116.185,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-base,5,121.0,114.857,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-clcd,1,84.4,81.727,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-clcd,2,84.0,80.539,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-clcd,3,84.7,82.922,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-clcd,4,84.6,85.477,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-clcd,5,85.5,96.9,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-opennow,1,93.5,89.837,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-20km-opennow,2,93.6,91.682,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-20km-opennow,3,93.2,90.281,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-20km-opennow,4,95.5,91.39,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-20km-opennow,5,95.6,91.752,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-20km-price-HE1110000,1,6.86,9.748,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-price-HE1110000,2,6.82,9.764,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-price-HE1110000,3,6.84,13.336,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-price-HE1110000,4,6.9,10.399,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-price-HE1110000,5,6.97,7.583,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-price-PDZ010000,1,27.1,30.176,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-price-PDZ010000,2,26.0,25.9,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-price-PDZ010000,3,25.7,25.77,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-price-PDZ010000,4,26.5,31.861,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-20km-price-PDZ010000,5,30.3,25.296,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-base,1,84.1,80.155,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-base,2,83.6,81.343,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-base,3,82.0,87.396,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-base,4,83.2,82.469,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-base,5,100.0,109.456,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-clcd,1,72.2,60.994,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-clcd,2,64.1,62.377,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-clcd,3,64.5,61.73,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-clcd,4,65.7,79.922,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-clcd,5,66.3,62.17,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-opennow,1,78.2,75.403,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-5km-opennow,2,76.4,73.287,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-5km-opennow,3,76.8,72.272,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-5km-opennow,4,78.1,72.328,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-5km-opennow,5,77.1,73.98,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,gangnam-5km-price-HE1110000,1,9.98,6.775,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-price-HE1110000,2,7.17,6.738,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-price-HE1110000,3,6.72,7.109,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-price-HE1110000,4,6.65,6.549,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-price-HE1110000,5,7.19,6.497,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-price-PDZ010000,1,25.9,24.966,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-price-PDZ010000,2,26.3,24.601,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-price-PDZ010000,3,25.0,24.267,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-price-PDZ010000,4,24.9,24.698,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,gangnam-5km-price-PDZ010000,5,25.8,25.645,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-base,1,74.1,69.13,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-base,2,75.0,70.441,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-base,3,73.3,68.659,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-base,4,76.0,69.535,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-base,5,74.1,69.312,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-clcd,1,58.3,54.229,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-clcd,2,59.3,54.225,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-clcd,3,56.4,52.307,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-clcd,4,58.7,59.705,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-clcd,5,59.4,53.623,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-opennow,1,73.7,68.401,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-1km-opennow,2,73.1,67.979,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-1km-opennow,3,74.2,67.966,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-1km-opennow,4,72.9,67.774,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-1km-opennow,5,73.9,68.04,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-1km-price-HE1110000,1,6.63,6.838,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-price-HE1110000,2,7.17,6.237,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-price-HE1110000,3,6.97,6.181,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-price-HE1110000,4,7.16,6.726,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-price-HE1110000,5,7.37,5.984,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-price-PDZ010000,1,24.8,25.357,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-price-PDZ010000,2,25.8,26.695,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-price-PDZ010000,3,25.2,22.988,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-price-PDZ010000,4,25.4,25.189,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-1km-price-PDZ010000,5,26.2,23.341,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-base,1,74.4,68.27,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-base,2,73.3,71.842,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-base,3,74.9,69.8,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-base,4,73.7,71.604,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-base,5,74.0,73.725,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-clcd,1,59.2,55.001,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-clcd,2,58.3,55.426,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-clcd,3,69.3,53.289,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-clcd,4,61.3,55.549,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-clcd,5,60.1,53.144,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-opennow,1,73.9,69.798,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-20km-opennow,2,74.6,70.966,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-20km-opennow,3,75.8,70.562,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-20km-opennow,4,75.3,71.866,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-20km-opennow,5,75.1,70.18,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-20km-price-HE1110000,1,7.16,7.898,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-price-HE1110000,2,6.95,7.793,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-price-HE1110000,3,7.02,7.476,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-price-HE1110000,4,6.97,6.384,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-price-HE1110000,5,7.2,7.153,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-price-PDZ010000,1,27.0,32.266,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-price-PDZ010000,2,29.5,27.493,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-price-PDZ010000,3,41.3,24.854,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-price-PDZ010000,4,28.4,36.184,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-20km-price-PDZ010000,5,30.3,27.479,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-base,1,75.2,70.289,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-base,2,76.2,66.564,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-base,3,72.2,85.949,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-base,4,76.7,71.155,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-base,5,81.1,68.158,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-clcd,1,57.3,70.43,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-clcd,2,60.8,54.708,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-clcd,3,70.6,55.792,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-clcd,4,60.3,65.114,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-clcd,5,59.6,56.733,hospital:Table scan=159734,cl_cd → snapshot_id → distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-opennow,1,72.8,68.426,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-5km-opennow,2,74.8,68.811,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-5km-opennow,3,72.6,70.258,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-5km-opennow,4,76.5,69.208,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-5km-opennow,5,74.1,66.967,hospital:Table scan=159734,snapshot_id → distance → latitude BETWEEN → longitude BETWEEN → cl_cd
+before,location,hongcheon-5km-price-HE1110000,1,9.9,6.809,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-price-HE1110000,2,7.34,6.631,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-price-HE1110000,3,6.56,6.26,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-price-HE1110000,4,7.31,5.815,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-price-HE1110000,5,6.85,5.856,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=1020; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=1020,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-price-PDZ010000,1,25.3,27.654,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-price-PDZ010000,2,24.3,29.321,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-price-PDZ010000,3,25.2,31.528,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-price-PDZ010000,4,25.0,35.982,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,location,hongcheon-5km-price-PDZ010000,5,25.5,29.441,p:Index lookup(uk_nonpay_price_snapshot_code_ykiho)=3906; h:Single-row index lookup(uk_hospital_ykiho_snapshot)=3906,distance → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-1km-base-nobox,1,75.5,70.764,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-1km-base-nobox,2,77.9,71.157,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-1km-base-nobox,3,76.4,70.526,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-1km-base-nobox,4,73.7,69.046,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-1km-base-nobox,5,77.5,70.977,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-1km-base-nodist,1,66.2,62.653,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-1km-base-nodist,2,64.7,61.943,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-1km-base-nodist,3,65.9,73.974,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-1km-base-nodist,4,64.9,60.857,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-1km-base-nodist,5,65.3,62.832,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-20km-base-nobox,1,106.0,98.546,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-20km-base-nobox,2,105.0,99.344,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-20km-base-nobox,3,107.0,99.414,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-20km-base-nobox,4,101.0,97.146,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-20km-base-nobox,5,107.0,99.435,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-20km-base-nodist,1,129.0,105.747,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-20km-base-nodist,2,113.0,110.038,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-20km-base-nodist,3,109.0,108.431,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-20km-base-nodist,4,109.0,104.276,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-20km-base-nodist,5,110.0,106.084,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-5km-base-nobox,1,79.4,75.832,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-5km-base-nobox,2,80.0,79.208,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-5km-base-nobox,3,79.8,75.337,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-5km-base-nobox,4,79.6,77.491,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-5km-base-nobox,5,80.3,78.245,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,gangnam-5km-base-nodist,1,120.0,71.45,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-5km-base-nodist,2,73.8,73.832,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-5km-base-nodist,3,75.6,70.373,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-5km-base-nodist,4,74.4,70.096,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,gangnam-5km-base-nodist,5,74.9,69.693,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-1km-base-nobox,1,73.8,68.719,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-1km-base-nobox,2,72.3,69.329,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-1km-base-nobox,3,73.6,72.3,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-1km-base-nobox,4,74.2,69.315,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-1km-base-nobox,5,72.9,70.269,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-1km-base-nodist,1,61.2,58.006,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-1km-base-nodist,2,60.8,56.011,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-1km-base-nodist,3,61.4,57.404,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-1km-base-nodist,4,60.5,57.206,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-1km-base-nodist,5,62.2,57.076,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-20km-base-nobox,1,73.3,69.496,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-20km-base-nobox,2,73.2,70.883,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-20km-base-nobox,3,73.1,71.26,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-20km-base-nobox,4,72.9,70.188,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-20km-base-nobox,5,94.6,74.149,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-20km-base-nodist,1,66.8,67.806,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-20km-base-nodist,2,75.9,64.255,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-20km-base-nodist,3,67.7,65.216,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-20km-base-nodist,4,68.8,65.558,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-20km-base-nodist,5,67.5,64.608,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-5km-base-nobox,1,71.9,68.395,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-5km-base-nobox,2,72.9,69.865,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-5km-base-nobox,3,72.3,68.335,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-5km-base-nobox,4,75.4,68.518,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-5km-base-nobox,5,76.6,69.395,hospital:Table scan=159734,snapshot_id → distance
+before,diagnostic,hongcheon-5km-base-nodist,1,62.3,59.066,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-5km-base-nodist,2,62.8,57.743,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-5km-base-nodist,3,62.4,57.845,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-5km-base-nodist,4,62.9,58.608,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,diagnostic,hongcheon-5km-base-nodist,5,62.8,58.12,hospital:Table scan=159734,snapshot_id → latitude BETWEEN → longitude BETWEEN
+before,side-effects,count-snapshot,1,22.9,14.421,hospital:Covering index scan(uk_hospital_ykiho_snapshot)=159734,snapshot_id
+before,side-effects,count-snapshot,2,22.5,14.477,hospital:Covering index scan(uk_hospital_ykiho_snapshot)=159734,snapshot_id
+before,side-effects,count-snapshot,3,22.0,14.891,hospital:Covering index scan(uk_hospital_ykiho_snapshot)=159734,snapshot_id
+before,side-effects,count-snapshot,4,22.3,14.293,hospital:Covering index scan(uk_hospital_ykiho_snapshot)=159734,snapshot_id
+before,side-effects,count-snapshot,5,22.6,13.893,hospital:Covering index scan(uk_hospital_ykiho_snapshot)=159734,snapshot_id
+before,side-effects,detail-targets,1,32.7,51.769,hospital:Table scan=159734,snapshot_id → cl_cd
+before,side-effects,detail-targets,2,33.4,39.945,hospital:Table scan=159734,snapshot_id → cl_cd
+before,side-effects,detail-targets,3,34.3,35.192,hospital:Table scan=159734,snapshot_id → cl_cd
+before,side-effects,detail-targets,4,32.7,31.636,hospital:Table scan=159734,snapshot_id → cl_cd
+before,side-effects,detail-targets,5,35.8,38.254,hospital:Table scan=159734,snapshot_id → cl_cd
+before,side-effects,regions,1,101.0,83.948,hospital:Table scan=159734,snapshot_id
+before,side-effects,regions,2,107.0,85.259,hospital:Table scan=159734,snapshot_id
+before,side-effects,regions,3,110.0,92.245,hospital:Table scan=159734,snapshot_id
+before,side-effects,regions,4,97.3,97.129,hospital:Table scan=159734,snapshot_id
+before,side-effects,regions,5,92.6,88.339,hospital:Table scan=159734,snapshot_id
+before,side-effects,unmatched-ykiho,1,71.0,50.508,p:Covering index lookup(idx_nonpay_price_snapshot_ykiho)=194022; h:Single-row covering index lookup(uk_hospital_ykiho_snapshot)=194022,
+before,side-effects,unmatched-ykiho,2,71.4,49.222,p:Covering index lookup(idx_nonpay_price_snapshot_ykiho)=194022; h:Single-row covering index lookup(uk_hospital_ykiho_snapshot)=194022,
+before,side-effects,unmatched-ykiho,3,71.9,49.582,p:Covering index lookup(idx_nonpay_price_snapshot_ykiho)=194022; h:Single-row covering index lookup(uk_hospital_ykiho_snapshot)=194022,
+before,side-effects,unmatched-ykiho,4,70.1,49.046,p:Covering index lookup(idx_nonpay_price_snapshot_ykiho)=194022; h:Single-row covering index lookup(uk_hospital_ykiho_snapshot)=194022,
+before,side-effects,unmatched-ykiho,5,70.7,48.789,p:Covering index lookup(idx_nonpay_price_snapshot_ykiho)=194022; h:Single-row covering index lookup(uk_hospital_ykiho_snapshot)=194022,

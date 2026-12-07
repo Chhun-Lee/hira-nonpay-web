@@ -46,6 +46,16 @@
 - **대안과 해결 과정** 게시 전 모두 수행해 실패에 함께 영향을 주거나, 상태를 먼저 결정하고 부가 작업을 개별 처리할 수 있다. `d4c9a2f`는 두 번째 경계를 적용했다.
 - **결과와 재발 방지** 기존 테스트가 예외 경로의 ACTIVE와 반환 지표를 검증한다. 실제 실행은 WARN과 다음 실행의 정리 결과를 확인한다. 병원 목록의 게시 후 오류 경로는 구현이 다르므로 정합성 확인 시 별도로 본다. [NonpayCollector](../src/main/java/dev/chhun/hospitalcompare/collector/service/NonpayCollector.java) · [NonpayCollectorResilienceTest](../src/test/java/dev/chhun/hospitalcompare/collector/service/NonpayCollectorResilienceTest.java)
 
+## 개발 측정에서 확인한 문제
+
+### 반경 조회가 반경과 관계없이 테이블 전체를 읽음
+
+- **환경과 현상** 2026-12-08 로컬 개발 DB 덤프를 MySQL 8.4.11 컨테이너에 복원해 `4b11a4d`의 반경 SQL을 측정했다. 병원 반경 조회 18개가 위치(강남역·홍천읍)와 반경(1·5·20km)에 관계없이 두 스냅샷의 159,734행을 테이블 스캔했다. 원 안에 29곳뿐인 홍천읍 1km도 74.1ms가 걸렸다. 운영 환경에서 관찰한 문제는 아니다.
+- **재현 방법과 지표** [benchmarks/EXP-003](../benchmarks/EXP-003/README.md)의 SQL을 `EXPLAIN ANALYZE`로 실행해 접근 방식, 읽은 행, Filter 순서를 본다. 박스만 뺀 SQL과 거리 조건만 뺀 SQL의 시간을 기본 SQL과 비교한다.
+- **원인과 내부 동작** hospital에는 반경 조건이나 `snapshot_id`로 시작하는 인덱스가 없었다. 파생 테이블이 병합된 Filter는 `snapshot_id → 거리 → 위도 → 경도` 순서였다. 그래서 박스가 거리 계산 횟수를 줄이지 못했다. 박스를 빼도 시간이 같았고, 거리 조건을 빼면 1km에서 10~13ms 줄었다.
+- **대안과 해결 과정** 현행 유지, `(snapshot_id, latitude, longitude)` B-tree, 컬럼 순서 변경, SPATIAL 인덱스, 거리 조건 위치 변경을 비교했다. `4c85991`에서 B-tree 인덱스만 추가하고 SQL은 유지했다. 조건 위치를 바꾸는 방안은 인덱스 범위 접근에서 이득이 없었다. [ADR-003](technical-decisions.md#adr-003-위치-검색과-집계의-성능-개선-조건)
+- **결과와 재발 방지** 같은 덤프에서 1km는 강남역 75.6 → 6.39ms, 홍천읍 74.1 → 0.34ms가 됐다. 강남역 20km는 테이블 스캔으로 남았고, 상세 수집 대상 조회는 33.4 → 85.3ms로 느려졌다. `HospitalLocationIndexEvolutionTest`가 기존 테이블에서의 인덱스 생성과 컬럼 순서를, `HospitalNearbyPlanTest`가 1km 조회의 범위 접근을 검사한다. [측정 결과](benchmark-results.md#1차-측정-병원-위치-조건-쿼리와-위치-인덱스) · [HospitalLocationIndexEvolutionTest](../src/test/java/dev/chhun/hospitalcompare/hospital/entity/HospitalLocationIndexEvolutionTest.java) · [HospitalNearbyPlanTest](../src/test/java/dev/chhun/hospitalcompare/hospital/repository/HospitalNearbyPlanTest.java)
+
 ## 잠재 위험과 확인 계획
 
 | 검토 항목 | 근거와 확인 방법 |
@@ -53,4 +63,5 @@
 | 두 수집기의 동시 실행 | `startStage`는 같은 출처의 STAGE를 실패 처리한다. 격리된 DB에서 두 실행의 시작·게시가 겹칠 때 상태와 데이터가 어떻게 남는지 확인한다. 운영 요구가 생기면 실행 제어를 논의한다. |
 | 취소 후 느린 종료 또는 대기 작업 증가 | 인터럽트에 늦게 반응하는 I/O와 한꺼번에 제출한 작업이 원인 후보이다. [EXP-001](benchmark-results.md#exp-001-고정-풀-수집의-기준선과-실패-종료)에서 종료 시각, 대기 작업, Heap을 기록한다. |
 | 부분 적재나 응답 페이지 변동 | 페이지 적재 커밋과 게시 커밋의 경계를 확인하고, 예상 키 집합과 실제 행의 누락·중복을 비교한다. [EXP-002](benchmark-results.md#exp-002-jdbc-batch-적재와-게시-정합성) |
-| 큰 반경에서 조인·거리 계산·집계 비용 증가 | 밀집 지역과 20km 반경의 실행 계획과 API 지표를 비교한다. [EXP-003](benchmark-results.md#exp-003-반경-조회와-집계-실행-계획) |
+| 큰 반경에서 조인·거리 계산·집계 비용 증가 | 위치 인덱스를 추가한 뒤에도 강남역 20km 병원 조회는 테이블 스캔(84.8~129ms)이다. 위도 띠가 큰 지역은 결과보다 많은 인덱스 항목을 읽는다(홍천읍 20km 88곳에 19,409항목). API 부하에서 넓은 반경의 지연과 항목 검색 집계를 측정한다. [EXP-003](benchmark-results.md#exp-003-반경-조회와-집계-실행-계획) |
+| 상세 수집 대상 조회의 계획 변화 | 위치 인덱스 추가 뒤 `findDetailTargets`가 테이블 스캔에서 새 인덱스 `ref`로 바뀌어 33.4 → 85.3ms가 됐다. 상세 수집 1회에 한 번 실행된다. 상세 수집 시간에서 비중이 커지면 힌트를 검토한다. [ADR-003](technical-decisions.md#adr-003-위치-검색과-집계의-성능-개선-조건) |
