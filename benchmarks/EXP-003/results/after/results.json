@@ -1,0 +1,5726 @@
+{
+ "phase": "after",
+ "buffer_pool_reads_during_measurement": 0,
+ "queries": [
+  {
+   "query": "gangnam-1km-base",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 6.55,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 6.31,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 6.39,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 7.14,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 6.37,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    8.011,
+    7.7,
+    7.092,
+    6.851,
+    7.406
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 944,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 4695,
+     "icp_no_match": 3750,
+     "icp_out_of_range": 1,
+     "icp_match": 944
+    }
+   }
+  },
+  {
+   "query": "gangnam-1km-clcd",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 6.56,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 704.0
+      }
+     ]
+    },
+    {
+     "root_ms": 6.28,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 704.0
+      }
+     ]
+    },
+    {
+     "root_ms": 6.6,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 704.0
+      }
+     ]
+    },
+    {
+     "root_ms": 7.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 704.0
+      }
+     ]
+    },
+    {
+     "root_ms": 6.55,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 704.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    7.146,
+    7.468,
+    7.104,
+    6.881,
+    7.299
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 944,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 4695,
+     "icp_no_match": 3750,
+     "icp_out_of_range": 1,
+     "icp_match": 944
+    }
+   }
+  },
+  {
+   "query": "gangnam-1km-opennow",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 5.03,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 7.0
+      }
+     ]
+    },
+    {
+     "root_ms": 6.44,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 7.0
+      }
+     ]
+    },
+    {
+     "root_ms": 5.02,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 7.0
+      }
+     ]
+    },
+    {
+     "root_ms": 5.37,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 7.0
+      }
+     ]
+    },
+    {
+     "root_ms": 5.94,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 7.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    5.723,
+    4.85,
+    4.706,
+    5.879,
+    5.164
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 944,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 4695,
+     "icp_no_match": 3750,
+     "icp_out_of_range": 1,
+     "icp_match": 944
+    }
+   }
+  },
+  {
+   "query": "gangnam-1km-price-HE1110000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 7.88,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))",
+       "rows": 1.9991999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 7.75,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))",
+       "rows": 1.9991999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 6.64,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))",
+       "rows": 1.9991999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 6.79,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))",
+       "rows": 1.9991999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 6.74,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))",
+       "rows": 1.9991999999999999
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    6.871,
+    7.074,
+    6.164,
+    6.158,
+    6.065
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1021,
+     "Handler_read_last": 0,
+     "Handler_read_next": 1020,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "gangnam-1km-price-PDZ010000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 6.68,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 7.00448,
+       "loops": 944,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 7.6,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 7.00448,
+       "loops": 944,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 6.93,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 7.00448,
+       "loops": 944,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 7.38,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 7.00448,
+       "loops": 944,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 6.94,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 7.00448,
+       "loops": 944,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    9.201,
+    7.273,
+    7.053,
+    7.082,
+    6.445
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 945,
+     "Handler_read_last": 0,
+     "Handler_read_next": 944,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 4695,
+     "icp_no_match": 3750,
+     "icp_out_of_range": 1,
+     "icp_match": 944
+    }
+   }
+  },
+  {
+   "query": "gangnam-20km-base",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 125.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 25400.0
+      }
+     ]
+    },
+    {
+     "root_ms": 129.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 25400.0
+      }
+     ]
+    },
+    {
+     "root_ms": 131.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 25400.0
+      }
+     ]
+    },
+    {
+     "root_ms": 124.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 25400.0
+      }
+     ]
+    },
+    {
+     "root_ms": 132.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 25400.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    120.685,
+    123.761,
+    128.028,
+    122.25,
+    117.56
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 1,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 0,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 159735
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "gangnam-20km-clcd",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 84.8,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 13435.0
+      }
+     ]
+    },
+    {
+     "root_ms": 86.5,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 13435.0
+      }
+     ]
+    },
+    {
+     "root_ms": 84.6,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 13435.0
+      }
+     ]
+    },
+    {
+     "root_ms": 86.4,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 13435.0
+      }
+     ]
+    },
+    {
+     "root_ms": 82.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 13435.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    84.169,
+    84.032,
+    82.021,
+    83.457,
+    82.216
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 1,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 0,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 159735
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "gangnam-20km-opennow",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 93.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))",
+       "rows": 739.0
+      }
+     ]
+    },
+    {
+     "root_ms": 96.1,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))",
+       "rows": 739.0
+      }
+     ]
+    },
+    {
+     "root_ms": 109.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))",
+       "rows": 739.0
+      }
+     ]
+    },
+    {
+     "root_ms": 95.8,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))",
+       "rows": 739.0
+      }
+     ]
+    },
+    {
+     "root_ms": 96.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))",
+       "rows": 739.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    94.49,
+    91.265,
+    92.721,
+    95.439,
+    92.472
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 1,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 0,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 159735
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "gangnam-20km-price-HE1110000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 7.28,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 233.58
+      }
+     ]
+    },
+    {
+     "root_ms": 7.21,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 233.58
+      }
+     ]
+    },
+    {
+     "root_ms": 7.57,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 233.58
+      }
+     ]
+    },
+    {
+     "root_ms": 7.22,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 233.58
+      }
+     ]
+    },
+    {
+     "root_ms": 7.35,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 233.58
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    7.293,
+    7.552,
+    7.502,
+    7.415,
+    7.62
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1021,
+     "Handler_read_last": 0,
+     "Handler_read_next": 1020,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "gangnam-20km-price-PDZ010000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 26.3,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 687.4559999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 25.4,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 687.4559999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 25.3,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 687.4559999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 26.2,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 687.4559999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 26.2,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 687.4559999999999
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    26.39,
+    26.882,
+    25.854,
+    25.154,
+    27.295
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 3907,
+     "Handler_read_last": 0,
+     "Handler_read_next": 3906,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "gangnam-5km-base",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 26.1,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 25.8,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 26.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 27.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 27.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    36.641,
+    29.018,
+    27.406,
+    27.813,
+    27.596
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 4931,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 15829,
+     "icp_no_match": 10897,
+     "icp_out_of_range": 1,
+     "icp_match": 4931
+    }
+   }
+  },
+  {
+   "query": "gangnam-5km-clcd",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 28.5,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 3256.0
+      }
+     ]
+    },
+    {
+     "root_ms": 25.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 3256.0
+      }
+     ]
+    },
+    {
+     "root_ms": 30.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 3256.0
+      }
+     ]
+    },
+    {
+     "root_ms": 25.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 3256.0
+      }
+     ]
+    },
+    {
+     "root_ms": 24.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 3256.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    24.641,
+    26.208,
+    25.986,
+    23.952,
+    24.001
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 4931,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 15829,
+     "icp_no_match": 10897,
+     "icp_out_of_range": 1,
+     "icp_match": 4931
+    }
+   }
+  },
+  {
+   "query": "gangnam-5km-opennow",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 19.6,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 96.0
+      }
+     ]
+    },
+    {
+     "root_ms": 28.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 96.0
+      }
+     ]
+    },
+    {
+     "root_ms": 20.2,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 96.0
+      }
+     ]
+    },
+    {
+     "root_ms": 20.4,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 96.0
+      }
+     ]
+    },
+    {
+     "root_ms": 19.8,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 96.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    19.876,
+    19.745,
+    19.256,
+    19.677,
+    19.301
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 4931,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 15829,
+     "icp_no_match": 10897,
+     "icp_out_of_range": 1,
+     "icp_match": 4931
+    }
+   }
+  },
+  {
+   "query": "gangnam-5km-price-HE1110000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 6.74,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))",
+       "rows": 36.006
+      }
+     ]
+    },
+    {
+     "root_ms": 6.8,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))",
+       "rows": 36.006
+      }
+     ]
+    },
+    {
+     "root_ms": 9.51,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))",
+       "rows": 36.006
+      }
+     ]
+    },
+    {
+     "root_ms": 6.6,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))",
+       "rows": 36.006
+      }
+     ]
+    },
+    {
+     "root_ms": 6.67,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))",
+       "rows": 36.006
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    6.818,
+    8.757,
+    7.23,
+    6.191,
+    6.877
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1021,
+     "Handler_read_last": 0,
+     "Handler_read_next": 1020,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "gangnam-5km-price-PDZ010000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 25.8,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))",
+       "rows": 89.838
+      }
+     ]
+    },
+    {
+     "root_ms": 25.4,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))",
+       "rows": 89.838
+      }
+     ]
+    },
+    {
+     "root_ms": 26.3,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))",
+       "rows": 89.838
+      }
+     ]
+    },
+    {
+     "root_ms": 26.0,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))",
+       "rows": 89.838
+      }
+     ]
+    },
+    {
+     "root_ms": 25.5,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))",
+       "rows": 89.838
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    25.163,
+    24.43,
+    24.564,
+    23.22,
+    25.056
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 3907,
+     "Handler_read_last": 0,
+     "Handler_read_next": 3906,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "hongcheon-1km-base",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 0.349,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.294,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.345,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.419,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    0.634,
+    0.695,
+    0.623,
+    0.428,
+    0.489
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 29,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 251,
+     "icp_no_match": 221,
+     "icp_out_of_range": 1,
+     "icp_match": 29
+    }
+   }
+  },
+  {
+   "query": "hongcheon-1km-clcd",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 0.296,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 14.0
+      }
+     ]
+    },
+    {
+     "root_ms": 0.34,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 14.0
+      }
+     ]
+    },
+    {
+     "root_ms": 0.294,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 14.0
+      }
+     ]
+    },
+    {
+     "root_ms": 0.374,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 14.0
+      }
+     ]
+    },
+    {
+     "root_ms": 0.288,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 14.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    0.538,
+    0.409,
+    0.391,
+    0.37,
+    0.371
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 29,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 251,
+     "icp_no_match": 221,
+     "icp_out_of_range": 1,
+     "icp_match": 29
+    }
+   }
+  },
+  {
+   "query": "hongcheon-1km-opennow",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 0.279,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 1.0
+      }
+     ]
+    },
+    {
+     "root_ms": 0.284,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 1.0
+      }
+     ]
+    },
+    {
+     "root_ms": 0.282,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 1.0
+      }
+     ]
+    },
+    {
+     "root_ms": 0.287,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 1.0
+      }
+     ]
+    },
+    {
+     "root_ms": 0.32,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 1.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    0.565,
+    0.343,
+    0.349,
+    0.312,
+    0.308
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 29,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 251,
+     "icp_no_match": 221,
+     "icp_out_of_range": 1,
+     "icp_match": 29
+    }
+   }
+  },
+  {
+   "query": "hongcheon-1km-price-HE1110000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 0.348,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1.0005000000000002,
+       "loops": 29,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.332,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1.0005000000000002,
+       "loops": 29,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.373,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1.0005000000000002,
+       "loops": 29,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.371,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1.0005000000000002,
+       "loops": 29,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.383,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1.0005000000000002,
+       "loops": 29,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    0.621,
+    0.442,
+    0.426,
+    0.388,
+    0.383
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 30,
+     "Handler_read_last": 0,
+     "Handler_read_next": 29,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 251,
+     "icp_no_match": 221,
+     "icp_out_of_range": 1,
+     "icp_match": 29
+    }
+   }
+  },
+  {
+   "query": "hongcheon-1km-price-PDZ010000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 0.347,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1.0005000000000002,
+       "loops": 29,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.343,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1.0005000000000002,
+       "loops": 29,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.369,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1.0005000000000002,
+       "loops": 29,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.38,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1.0005000000000002,
+       "loops": 29,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.41,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1.0005000000000002,
+       "loops": 29,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    0.656,
+    0.452,
+    0.401,
+    0.374,
+    0.372
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 30,
+     "Handler_read_last": 0,
+     "Handler_read_next": 29,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 251,
+     "icp_no_match": 221,
+     "icp_out_of_range": 1,
+     "icp_match": 29
+    }
+   }
+  },
+  {
+   "query": "hongcheon-20km-base",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 10.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 10.4,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 10.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 10.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 10.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    10.777,
+    12.944,
+    14.819,
+    14.171,
+    17.002
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 88,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 19409,
+     "icp_no_match": 19320,
+     "icp_out_of_range": 1,
+     "icp_match": 88
+    }
+   }
+  },
+  {
+   "query": "hongcheon-20km-clcd",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 12.4,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 30.0
+      }
+     ]
+    },
+    {
+     "root_ms": 10.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 30.0
+      }
+     ]
+    },
+    {
+     "root_ms": 10.1,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 30.0
+      }
+     ]
+    },
+    {
+     "root_ms": 10.6,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 30.0
+      }
+     ]
+    },
+    {
+     "root_ms": 10.1,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 30.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    10.444,
+    10.88,
+    12.244,
+    10.801,
+    11.751
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 88,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 19409,
+     "icp_no_match": 19320,
+     "icp_out_of_range": 1,
+     "icp_match": 88
+    }
+   }
+  },
+  {
+   "query": "hongcheon-20km-opennow",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 9.75,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 7.0
+      }
+     ]
+    },
+    {
+     "root_ms": 10.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 7.0
+      }
+     ]
+    },
+    {
+     "root_ms": 10.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 7.0
+      }
+     ]
+    },
+    {
+     "root_ms": 10.1,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 7.0
+      }
+     ]
+    },
+    {
+     "root_ms": 11.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 7.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    10.402,
+    10.592,
+    10.587,
+    10.527,
+    10.968
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 88,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 19409,
+     "icp_no_match": 19320,
+     "icp_out_of_range": 1,
+     "icp_match": 88
+    }
+   }
+  },
+  {
+   "query": "hongcheon-20km-price-HE1110000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 7.39,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))",
+       "rows": 1.9991999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 7.53,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))",
+       "rows": 1.9991999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 6.9,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))",
+       "rows": 1.9991999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 6.68,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))",
+       "rows": 1.9991999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 6.94,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))",
+       "rows": 1.9991999999999999
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    7.208,
+    7.213,
+    6.391,
+    6.814,
+    6.324
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1021,
+     "Handler_read_last": 0,
+     "Handler_read_next": 1020,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "hongcheon-20km-price-PDZ010000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 25.3,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))",
+       "rows": 6.0152399999999995
+      }
+     ]
+    },
+    {
+     "root_ms": 25.0,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))",
+       "rows": 6.0152399999999995
+      }
+     ]
+    },
+    {
+     "root_ms": 24.9,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))",
+       "rows": 6.0152399999999995
+      }
+     ]
+    },
+    {
+     "root_ms": 25.2,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))",
+       "rows": 6.0152399999999995
+      }
+     ]
+    },
+    {
+     "root_ms": 24.7,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 3906.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 3906.0,
+       "loops": 3906,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))",
+       "rows": 6.0152399999999995
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    24.831,
+    23.198,
+    23.387,
+    23.585,
+    22.566
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 3907,
+     "Handler_read_last": 0,
+     "Handler_read_next": 3906,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "hongcheon-5km-base",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 1.81,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 1.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 1.77,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 1.8,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 1.81,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    2.132,
+    2.032,
+    1.834,
+    2.185,
+    1.969
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 52,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 2881,
+     "icp_no_match": 2828,
+     "icp_out_of_range": 1,
+     "icp_match": 52
+    }
+   }
+  },
+  {
+   "query": "hongcheon-5km-clcd",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 1.88,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 25.0
+      }
+     ]
+    },
+    {
+     "root_ms": 1.99,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 25.0
+      }
+     ]
+    },
+    {
+     "root_ms": 2.1,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 25.0
+      }
+     ]
+    },
+    {
+     "root_ms": 1.73,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 25.0
+      }
+     ]
+    },
+    {
+     "root_ms": 1.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd = '31')",
+       "rows": 25.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    2.014,
+    2.184,
+    2.332,
+    2.074,
+    2.064
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 52,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 2881,
+     "icp_no_match": 2828,
+     "icp_out_of_range": 1,
+     "icp_match": 52
+    }
+   }
+  },
+  {
+   "query": "hongcheon-5km-opennow",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 1.76,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 1.0
+      }
+     ]
+    },
+    {
+     "root_ms": 1.77,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 1.0
+      }
+     ]
+    },
+    {
+     "root_ms": 1.75,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 1.0
+      }
+     ]
+    },
+    {
+     "root_ms": 1.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 1.0
+      }
+     ]
+    },
+    {
+     "root_ms": 1.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 1.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    1.921,
+    1.759,
+    1.655,
+    1.63,
+    1.62
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 52,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 2881,
+     "icp_no_match": 2828,
+     "icp_out_of_range": 1,
+     "icp_match": 52
+    }
+   }
+  },
+  {
+   "query": "hongcheon-5km-price-HE1110000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 6.76,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))",
+       "rows": 0.9995999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 6.98,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))",
+       "rows": 0.9995999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 6.73,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))",
+       "rows": 0.9995999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 6.69,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))",
+       "rows": 0.9995999999999999
+      }
+     ]
+    },
+    {
+     "root_ms": 6.76,
+     "access": [
+      {
+       "table": "p",
+       "method": "Index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 1020.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 1020.0,
+       "loops": 1020,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))",
+       "rows": 0.9995999999999999
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    6.719,
+    7.302,
+    6.096,
+    6.19,
+    5.979
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1021,
+     "Handler_read_last": 0,
+     "Handler_read_next": 1020,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "hongcheon-5km-price-PDZ010000",
+   "group": "location",
+   "explain": [
+    {
+     "root_ms": 2.1,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 0.9984,
+       "loops": 52,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 1.78,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 0.9984,
+       "loops": 52,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 1.84,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 0.9984,
+       "loops": 52,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 2.19,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 0.9984,
+       "loops": 52,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 1.88,
+     "access": [
+      {
+       "table": "h",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "((h.snapshot_id = 7) and (st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))"
+      },
+      {
+       "table": "p",
+       "method": "Single-row index lookup",
+       "key": "uk_nonpay_price_snapshot_code_ykiho",
+       "rows": 0.9984,
+       "loops": 52,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    2.08,
+    1.858,
+    1.776,
+    1.788,
+    1.756
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 53,
+     "Handler_read_last": 0,
+     "Handler_read_next": 52,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 2881,
+     "icp_no_match": 2828,
+     "icp_out_of_range": 1,
+     "icp_match": 52
+    }
+   }
+  },
+  {
+   "query": "gangnam-1km-base-nobox",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 42.8,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 42.2,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 41.2,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 42.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 40.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 944.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000)"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    45.002,
+    43.571,
+    43.282,
+    42.847,
+    42.018
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 944,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 79867,
+     "icp_no_match": 78923,
+     "icp_out_of_range": 0,
+     "icp_match": 944
+    }
+   }
+  },
+  {
+   "query": "gangnam-1km-base-nodist",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 6.47,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 992.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 6.58,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 992.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 6.72,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 992.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 9.72,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 992.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 6.98,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 992.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    7.873,
+    8.645,
+    7.517,
+    7.088,
+    6.915
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 992,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 4695,
+     "icp_no_match": 3702,
+     "icp_out_of_range": 1,
+     "icp_match": 992
+    }
+   }
+  },
+  {
+   "query": "gangnam-20km-base-nobox",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 105.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 25400.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 104.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 25400.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 105.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 25400.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 107.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 25400.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 105.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 25400.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000)"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    102.679,
+    102.707,
+    105.084,
+    104.438,
+    103.15
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 25400,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 79867,
+     "icp_no_match": 54467,
+     "icp_out_of_range": 0,
+     "icp_match": 25400
+    }
+   }
+  },
+  {
+   "query": "gangnam-20km-base-nodist",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 111.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 27070.0
+      }
+     ]
+    },
+    {
+     "root_ms": 112.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 27070.0
+      }
+     ]
+    },
+    {
+     "root_ms": 128.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 27070.0
+      }
+     ]
+    },
+    {
+     "root_ms": 113.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 27070.0
+      }
+     ]
+    },
+    {
+     "root_ms": 113.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))",
+       "rows": 27070.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    107.641,
+    108.108,
+    107.767,
+    107.648,
+    107.853
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 1,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 0,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 159735
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "gangnam-5km-base-nobox",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 53.2,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 53.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 54.2,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 53.4,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 51.4,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 4931.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000)"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    55.579,
+    52.201,
+    51.574,
+    51.184,
+    52.371
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 4931,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 79867,
+     "icp_no_match": 74936,
+     "icp_out_of_range": 0,
+     "icp_match": 4931
+    }
+   }
+  },
+  {
+   "query": "gangnam-5km-base-nodist",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 26.2,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 5424.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 25.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 5424.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 25.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 5424.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 27.1,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 5424.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 26.4,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 5424.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    27.755,
+    27.474,
+    27.035,
+    26.655,
+    26.162
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 5424,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 15829,
+     "icp_no_match": 10404,
+     "icp_out_of_range": 1,
+     "icp_match": 5424
+    }
+   }
+  },
+  {
+   "query": "hongcheon-1km-base-nobox",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 38.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 38.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 38.5,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 38.4,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 36.5,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 29.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000)"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    38.44,
+    39.552,
+    39.175,
+    38.412,
+    39.258
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 29,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 79867,
+     "icp_no_match": 79838,
+     "icp_out_of_range": 0,
+     "icp_match": 29
+    }
+   }
+  },
+  {
+   "query": "hongcheon-1km-base-nodist",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 0.49,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 45.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.411,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 45.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.38,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 45.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.513,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 45.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 0.369,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 45.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    0.66,
+    0.516,
+    0.597,
+    0.465,
+    0.456
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 45,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 251,
+     "icp_no_match": 205,
+     "icp_out_of_range": 1,
+     "icp_match": 45
+    }
+   }
+  },
+  {
+   "query": "hongcheon-20km-base-nobox",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 39.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 38.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 39.4,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 40.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 36.6,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 88.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000)"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    39.18,
+    38.251,
+    38.087,
+    38.807,
+    38.533
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 88,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 79867,
+     "icp_no_match": 79779,
+     "icp_out_of_range": 0,
+     "icp_match": 88
+    }
+   }
+  },
+  {
+   "query": "hongcheon-20km-base-nodist",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 13.4,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 303.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 18.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 303.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 13.8,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 303.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 13.4,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 303.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 14.2,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 303.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    13.896,
+    15.334,
+    13.856,
+    14.836,
+    14.603
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 303,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 19409,
+     "icp_no_match": 19105,
+     "icp_out_of_range": 1,
+     "icp_match": 303
+    }
+   }
+  },
+  {
+   "query": "hongcheon-5km-base-nobox",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 37.5,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 38.5,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 39.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 38.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000)"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 37.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 52.0,
+       "loops": 1,
+       "index_condition": "(st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000)"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    39.028,
+    37.714,
+    37.249,
+    38.443,
+    37.143
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 52,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 79867,
+     "icp_no_match": 79815,
+     "icp_out_of_range": 0,
+     "icp_match": 52
+    }
+   }
+  },
+  {
+   "query": "hongcheon-5km-base-nodist",
+   "group": "diagnostic",
+   "explain": [
+    {
+     "root_ms": 2.13,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 53.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 2.24,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 53.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 2.47,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 53.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 2.55,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 53.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 2.43,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index range scan",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 53.0,
+       "loops": 1,
+       "index_condition": "((hospital.snapshot_id = 7) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))"
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    2.999,
+    3.533,
+    2.413,
+    2.706,
+    2.592
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 53,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 2881,
+     "icp_no_match": 2827,
+     "icp_out_of_range": 1,
+     "icp_match": 53
+    }
+   }
+  },
+  {
+   "query": "count-snapshot",
+   "group": "side-effects",
+   "explain": [
+    {
+     "root_ms": 8.61,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Covering index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 79867.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 7.94,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Covering index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 79867.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 7.89,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Covering index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 79867.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 7.88,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Covering index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 79867.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 7.85,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Covering index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 79867.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    5.456,
+    5.558,
+    5.394,
+    5.395,
+    5.46
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 79867,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "detail-targets",
+   "group": "side-effects",
+   "explain": [
+    {
+     "root_ms": 84.5,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 79867.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 4222.0
+      }
+     ]
+    },
+    {
+     "root_ms": 83.5,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 79867.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 4222.0
+      }
+     ]
+    },
+    {
+     "root_ms": 85.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 79867.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 4222.0
+      }
+     ]
+    },
+    {
+     "root_ms": 88.9,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 79867.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 4222.0
+      }
+     ]
+    },
+    {
+     "root_ms": 85.7,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Index lookup",
+       "key": "idx_hospital_snapshot_lat_lng",
+       "rows": 79867.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "(hospital.cl_cd in ('01','11','21','28','29','41','92'))",
+       "rows": 4222.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    82.397,
+    82.35,
+    81.257,
+    81.104,
+    80.428
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 1,
+     "Handler_read_last": 0,
+     "Handler_read_next": 79867,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "regions",
+   "group": "side-effects",
+   "explain": [
+    {
+     "root_ms": 93.8,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (hospital.sggu_cd is not null) and (hospital.latitude is not null) and (hospital.longitude is not null))",
+       "rows": 79859.0
+      }
+     ]
+    },
+    {
+     "root_ms": 92.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (hospital.sggu_cd is not null) and (hospital.latitude is not null) and (hospital.longitude is not null))",
+       "rows": 79859.0
+      }
+     ]
+    },
+    {
+     "root_ms": 94.0,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (hospital.sggu_cd is not null) and (hospital.latitude is not null) and (hospital.longitude is not null))",
+       "rows": 79859.0
+      }
+     ]
+    },
+    {
+     "root_ms": 91.2,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (hospital.sggu_cd is not null) and (hospital.latitude is not null) and (hospital.longitude is not null))",
+       "rows": 79859.0
+      }
+     ]
+    },
+    {
+     "root_ms": 88.3,
+     "access": [
+      {
+       "table": "hospital",
+       "method": "Table scan",
+       "key": "",
+       "rows": 159734.0,
+       "loops": 1,
+       "index_condition": ""
+      }
+     ],
+     "filters": [
+      {
+       "condition": "((hospital.snapshot_id = 7) and (hospital.sggu_cd is not null) and (hospital.latitude is not null) and (hospital.longitude is not null))",
+       "rows": 79859.0
+      }
+     ]
+    }
+   ],
+   "plain_ms": [
+    91.272,
+    79.696,
+    80.356,
+    87.22,
+    113.905
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 1,
+     "Handler_read_key": 79860,
+     "Handler_read_last": 0,
+     "Handler_read_next": 0,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 163560
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  },
+  {
+   "query": "unmatched-ykiho",
+   "group": "side-effects",
+   "explain": [
+    {
+     "root_ms": 70.0,
+     "access": [
+      {
+       "table": "p",
+       "method": "Covering index lookup",
+       "key": "idx_nonpay_price_snapshot_ykiho",
+       "rows": 194022.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row covering index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 194022.0,
+       "loops": 194022,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 72.2,
+     "access": [
+      {
+       "table": "p",
+       "method": "Covering index lookup",
+       "key": "idx_nonpay_price_snapshot_ykiho",
+       "rows": 194022.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row covering index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 194022.0,
+       "loops": 194022,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 70.8,
+     "access": [
+      {
+       "table": "p",
+       "method": "Covering index lookup",
+       "key": "idx_nonpay_price_snapshot_ykiho",
+       "rows": 194022.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row covering index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 194022.0,
+       "loops": 194022,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 69.6,
+     "access": [
+      {
+       "table": "p",
+       "method": "Covering index lookup",
+       "key": "idx_nonpay_price_snapshot_ykiho",
+       "rows": 194022.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row covering index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 194022.0,
+       "loops": 194022,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    },
+    {
+     "root_ms": 70.0,
+     "access": [
+      {
+       "table": "p",
+       "method": "Covering index lookup",
+       "key": "idx_nonpay_price_snapshot_ykiho",
+       "rows": 194022.0,
+       "loops": 1,
+       "index_condition": ""
+      },
+      {
+       "table": "h",
+       "method": "Single-row covering index lookup",
+       "key": "uk_hospital_ykiho_snapshot",
+       "rows": 194022.0,
+       "loops": 194022,
+       "index_condition": ""
+      }
+     ],
+     "filters": []
+    }
+   ],
+   "plain_ms": [
+    51.352,
+    49.897,
+    49.298,
+    50.68,
+    51.116
+   ],
+   "counters": {
+    "handler": {
+     "Handler_read_first": 0,
+     "Handler_read_key": 4005,
+     "Handler_read_last": 0,
+     "Handler_read_next": 194022,
+     "Handler_read_prev": 0,
+     "Handler_read_rnd": 0,
+     "Handler_read_rnd_next": 0
+    },
+    "icp": {
+     "icp_attempts": 0,
+     "icp_no_match": 0,
+     "icp_out_of_range": 0,
+     "icp_match": 0
+    }
+   }
+  }
+ ]
+}

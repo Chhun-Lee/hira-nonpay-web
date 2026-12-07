@@ -1,0 +1,1340 @@
+===== gangnam-1km-base rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=74.5..74.5 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=74.5..74.5 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=19.7..72.8 rows=944 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0299..35.5 rows=159734 loops=1)
+
+===== gangnam-1km-base rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=76..76 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=76..76 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=20.3..74.3 rows=944 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0703..36.2 rows=159734 loops=1)
+
+===== gangnam-1km-base rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=74.3..74.3 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=74.3..74.3 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=20.2..72.6 rows=944 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0294..35.4 rows=159734 loops=1)
+
+===== gangnam-1km-base rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=75.6..75.6 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=75.5..75.6 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=20.2..73.9 rows=944 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0293..36.1 rows=159734 loops=1)
+
+===== gangnam-1km-base rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=76.5..76.6 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=76.5..76.6 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=21.2..74.5 rows=944 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0296..36.7 rows=159734 loops=1)
+
+===== gangnam-1km-clcd rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=60.2..60.2 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=60.2..60.2 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=21.1..58.9 rows=704 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0301..35.1 rows=159734 loops=1)
+
+===== gangnam-1km-clcd rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=60.9..61 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=60.9..61 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=21.6..59.6 rows=704 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0286..36.1 rows=159734 loops=1)
+
+===== gangnam-1km-clcd rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=59.4..59.5 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=59.4..59.5 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=20.9..58.1 rows=704 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0282..35.4 rows=159734 loops=1)
+
+===== gangnam-1km-clcd rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=59.8..59.9 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=59.8..59.9 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=21..58.4 rows=704 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0663..35 rows=159734 loops=1)
+
+===== gangnam-1km-clcd rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=59.5..59.5 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=59.5..59.5 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=20.6..58.1 rows=704 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0292..34.8 rows=159734 loops=1)
+
+===== gangnam-1km-opennow rep 1
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=74.3..74.3 rows=7 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20.9..74.3 rows=7 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0323..36.1 rows=159734 loops=1)
+
+===== gangnam-1km-opennow rep 2
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=73.3..73.3 rows=7 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20.1..73.3 rows=7 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0299..35.6 rows=159734 loops=1)
+
+===== gangnam-1km-opennow rep 3
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=74.2..74.2 rows=7 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20.4..74.2 rows=7 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0278..35.9 rows=159734 loops=1)
+
+===== gangnam-1km-opennow rep 4
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=74.2..74.2 rows=7 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20.1..74.2 rows=7 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0292..35.9 rows=159734 loops=1)
+
+===== gangnam-1km-opennow rep 5
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=74..74 rows=7 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.7..73.9 rows=7 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0303..35.4 rows=159734 loops=1)
+
+===== gangnam-1km-price-HE1110000 rep 1
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.709..7.36 rows=2 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.163..0.937 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))  (cost=0.25 rows=0.05) (actual time=0.00622..0.00622 rows=0.00196 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00543..0.00545 rows=1 loops=1020)
+
+===== gangnam-1km-price-HE1110000 rep 2
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.726..6.95 rows=2 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.168..0.927 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))  (cost=0.25 rows=0.05) (actual time=0.00584..0.00584 rows=0.00196 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00513..0.00515 rows=1 loops=1020)
+
+===== gangnam-1km-price-HE1110000 rep 3
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.725..6.64 rows=2 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.168..0.918 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))  (cost=0.25 rows=0.05) (actual time=0.00555..0.00555 rows=0.00196 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00488..0.0049 rows=1 loops=1020)
+
+===== gangnam-1km-price-HE1110000 rep 4
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.726..6.65 rows=2 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.172..0.877 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))  (cost=0.25 rows=0.05) (actual time=0.0056..0.0056 rows=0.00196 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.0049..0.00492 rows=1 loops=1020)
+
+===== gangnam-1km-price-HE1110000 rep 5
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.721..6.87 rows=2 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.164..0.94 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))  (cost=0.25 rows=0.05) (actual time=0.00575..0.00575 rows=0.00196 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00507..0.00509 rows=1 loops=1020)
+
+===== gangnam-1km-price-PDZ010000 rep 1
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=3..33.8 rows=7 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.188..5.19 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))  (cost=0.25 rows=0.05) (actual time=0.00725..0.00725 rows=0.00179 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.0063..0.00633 rows=1 loops=3906)
+
+===== gangnam-1km-price-PDZ010000 rep 2
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=2.74..25.7 rows=7 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.183..3.48 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))  (cost=0.25 rows=0.05) (actual time=0.00562..0.00562 rows=0.00179 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00492..0.00494 rows=1 loops=3906)
+
+===== gangnam-1km-price-PDZ010000 rep 3
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=2.9..25.8 rows=7 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.224..3.5 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))  (cost=0.25 rows=0.05) (actual time=0.00562..0.00562 rows=0.00179 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00494..0.00496 rows=1 loops=3906)
+
+===== gangnam-1km-price-PDZ010000 rep 4
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=2.74..25.4 rows=7 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.184..3.41 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))  (cost=0.25 rows=0.05) (actual time=0.00556..0.00556 rows=0.00179 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00487..0.00489 rows=1 loops=3906)
+
+===== gangnam-1km-price-PDZ010000 rep 5
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=3.08..25.7 rows=7 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.233..3.5 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 1000) and (h.latitude between 37.488906764178566 and 37.50689323582144) and (h.longitude between 127.0162645930964 and 127.03893540690362))  (cost=0.25 rows=0.05) (actual time=0.00562..0.00562 rows=0.00179 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00494..0.00496 rows=1 loops=3906)
+
+===== gangnam-20km-base rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=118..118 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=118..118 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=19.3..89.8 rows=25400 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0296..35.9 rows=159734 loops=1)
+
+===== gangnam-20km-base rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=122..122 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=122..122 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=19.6..92.7 rows=25400 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0324..36.4 rows=159734 loops=1)
+
+===== gangnam-20km-base rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=119..119 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=119..119 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=19.4..90.4 rows=25400 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0325..36 rows=159734 loops=1)
+
+===== gangnam-20km-base rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=122..122 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=122..122 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=19.5..93.1 rows=25400 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0285..37 rows=159734 loops=1)
+
+===== gangnam-20km-base rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=121..121 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=121..121 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=19.1..90.1 rows=25400 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0308..35.9 rows=159734 loops=1)
+
+===== gangnam-20km-clcd rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=84.4..84.4 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=84.4..84.4 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=21.9..68.8 rows=13435 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0338..36 rows=159734 loops=1)
+
+===== gangnam-20km-clcd rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=83.9..84 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=83.9..84 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=21.5..67.4 rows=13435 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0326..35.7 rows=159734 loops=1)
+
+===== gangnam-20km-clcd rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=84.6..84.7 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=84.6..84.6 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=21.9..69.3 rows=13435 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0281..37.3 rows=159734 loops=1)
+
+===== gangnam-20km-clcd rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=84.5..84.6 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=84.5..84.5 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=21.5..69 rows=13435 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0313..36 rows=159734 loops=1)
+
+===== gangnam-20km-clcd rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=85.5..85.5 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=85.5..85.5 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=21.7..69.6 rows=13435 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0296..36.1 rows=159734 loops=1)
+
+===== gangnam-20km-opennow rep 1
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=93.4..93.5 rows=739 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.5..92.1 rows=739 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0299..35.8 rows=159734 loops=1)
+
+===== gangnam-20km-opennow rep 2
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=93.5..93.6 rows=739 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.1..92.1 rows=739 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.029..35.3 rows=159734 loops=1)
+
+===== gangnam-20km-opennow rep 3
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=93.1..93.2 rows=739 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.4..91.7 rows=739 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0295..35.7 rows=159734 loops=1)
+
+===== gangnam-20km-opennow rep 4
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=95.4..95.5 rows=739 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20..94 rows=739 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0294..36.5 rows=159734 loops=1)
+
+===== gangnam-20km-opennow rep 5
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=95.5..95.6 rows=739 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.8..94.1 rows=739 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0305..36.3 rows=159734 loops=1)
+
+===== gangnam-20km-price-HE1110000 rep 1
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.712..6.86 rows=234 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.169..0.965 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))  (cost=0.25 rows=0.05) (actual time=0.00569..0.00571 rows=0.229 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00489..0.00491 rows=1 loops=1020)
+
+===== gangnam-20km-price-HE1110000 rep 2
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.703..6.82 rows=234 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.163..0.937 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))  (cost=0.25 rows=0.05) (actual time=0.00568..0.00569 rows=0.229 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00484..0.00486 rows=1 loops=1020)
+
+===== gangnam-20km-price-HE1110000 rep 3
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.767..6.84 rows=234 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.212..0.908 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))  (cost=0.25 rows=0.05) (actual time=0.00573..0.00575 rows=0.229 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00492..0.00494 rows=1 loops=1020)
+
+===== gangnam-20km-price-HE1110000 rep 4
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.782..6.9 rows=234 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.166..0.891 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))  (cost=0.25 rows=0.05) (actual time=0.00581..0.00582 rows=0.229 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00495..0.00497 rows=1 loops=1020)
+
+===== gangnam-20km-price-HE1110000 rep 5
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.764..6.97 rows=234 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.179..0.926 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))  (cost=0.25 rows=0.05) (actual time=0.00583..0.00585 rows=0.229 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00499..0.00501 rows=1 loops=1020)
+
+===== gangnam-20km-price-PDZ010000 rep 1
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=3.13..27.1 rows=688 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.202..3.49 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))  (cost=0.25 rows=0.05) (actual time=0.00596..0.00597 rows=0.176 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00514..0.00516 rows=1 loops=3906)
+
+===== gangnam-20km-price-PDZ010000 rep 2
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=3.1..26 rows=688 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.201..3.48 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))  (cost=0.25 rows=0.05) (actual time=0.00569..0.0057 rows=0.176 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00492..0.00494 rows=1 loops=3906)
+
+===== gangnam-20km-price-PDZ010000 rep 3
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=3.13..25.7 rows=688 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.201..3.33 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))  (cost=0.25 rows=0.05) (actual time=0.00565..0.00566 rows=0.176 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00486..0.00488 rows=1 loops=3906)
+
+===== gangnam-20km-price-PDZ010000 rep 4
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=3.27..26.5 rows=688 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.28..3.59 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))  (cost=0.25 rows=0.05) (actual time=0.00577..0.00578 rows=0.176 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00493..0.00495 rows=1 loops=3906)
+
+===== gangnam-20km-price-PDZ010000 rep 5
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=3.05..30.3 rows=688 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.259..4.12 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 20000) and (h.latitude between 37.318035283571234 and 37.67776471642877) and (h.longitude between 126.8008916432658 and 127.25430835673421))  (cost=0.25 rows=0.05) (actual time=0.00662..0.00663 rows=0.176 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00574..0.00577 rows=1 loops=3906)
+
+===== gangnam-5km-base rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=84..84.1 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=84..84.1 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=19.4..78.1 rows=4931 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0297..36.3 rows=159734 loops=1)
+
+===== gangnam-5km-base rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=83.5..83.6 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=83.5..83.6 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=19.6..77.3 rows=4931 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0302..35.8 rows=159734 loops=1)
+
+===== gangnam-5km-base rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=82..82 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=82..82 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=19.4..76.1 rows=4931 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0289..36 rows=159734 loops=1)
+
+===== gangnam-5km-base rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=83.1..83.2 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=83.1..83.1 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=19.7..77.2 rows=4931 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0461..35.9 rows=159734 loops=1)
+
+===== gangnam-5km-base rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=100..100 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=100..100 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=20.1..93.6 rows=4931 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0313..42 rows=159734 loops=1)
+
+===== gangnam-5km-clcd rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=72.2..72.2 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=72.2..72.2 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=21.8..67.4 rows=3256 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0315..38.1 rows=159734 loops=1)
+
+===== gangnam-5km-clcd rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=64..64.1 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=64..64 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=21.6..60 rows=3256 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0287..35.4 rows=159734 loops=1)
+
+===== gangnam-5km-clcd rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=64.5..64.5 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=64.5..64.5 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=21..60.3 rows=3256 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0728..34.9 rows=159734 loops=1)
+
+===== gangnam-5km-clcd rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=65.7..65.7 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=65.7..65.7 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=21.1..61.6 rows=3256 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0282..35.7 rows=159734 loops=1)
+
+===== gangnam-5km-clcd rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=66.3..66.3 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=66.3..66.3 rows=500 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=21.5..62.2 rows=3256 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0307..36.3 rows=159734 loops=1)
+
+===== gangnam-5km-opennow rep 1
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=78.2..78.2 rows=96 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.6..78.1 rows=96 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0306..35.9 rows=159734 loops=1)
+
+===== gangnam-5km-opennow rep 2
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=76.4..76.4 rows=96 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.4..76.3 rows=96 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0349..35.7 rows=159734 loops=1)
+
+===== gangnam-5km-opennow rep 3
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=76.8..76.8 rows=96 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.2..76.7 rows=96 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0322..35.4 rows=159734 loops=1)
+
+===== gangnam-5km-opennow rep 4
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=78.1..78.1 rows=96 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.6..78 rows=96 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0292..35.9 rows=159734 loops=1)
+
+===== gangnam-5km-opennow rep 5
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=77..77.1 rows=96 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19..77 rows=96 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0296..35 rows=159734 loops=1)
+
+===== gangnam-5km-price-HE1110000 rep 1
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=1.16..9.98 rows=36 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.262..1.46 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))  (cost=0.25 rows=0.05) (actual time=0.00826..0.00826 rows=0.0353 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00704..0.00706 rows=1 loops=1020)
+
+===== gangnam-5km-price-HE1110000 rep 2
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.709..7.17 rows=36 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.162..1.01 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))  (cost=0.25 rows=0.05) (actual time=0.00596..0.00597 rows=0.0353 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00521..0.00523 rows=1 loops=1020)
+
+===== gangnam-5km-price-HE1110000 rep 3
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.764..6.72 rows=36 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.192..0.907 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))  (cost=0.25 rows=0.05) (actual time=0.00563..0.00563 rows=0.0353 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00495..0.00497 rows=1 loops=1020)
+
+===== gangnam-5km-price-HE1110000 rep 4
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=0.718..6.65 rows=36 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.166..0.873 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))  (cost=0.25 rows=0.05) (actual time=0.0056..0.0056 rows=0.0353 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00491..0.00493 rows=1 loops=1020)
+
+===== gangnam-5km-price-HE1110000 rep 5
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=1.19..7.19 rows=36 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.169..0.928 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))  (cost=0.25 rows=0.05) (actual time=0.00607..0.00607 rows=0.0353 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00534..0.00535 rows=1 loops=1020)
+
+===== gangnam-5km-price-PDZ010000 rep 1
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=2.66..25.9 rows=90 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.229..3.49 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))  (cost=0.25 rows=0.05) (actual time=0.00568..0.00569 rows=0.023 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00497..0.00499 rows=1 loops=3906)
+
+===== gangnam-5km-price-PDZ010000 rep 2
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=2.76..26.3 rows=90 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.184..3.54 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))  (cost=0.25 rows=0.05) (actual time=0.00576..0.00576 rows=0.023 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00504..0.00506 rows=1 loops=3906)
+
+===== gangnam-5km-price-PDZ010000 rep 3
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=2.62..25 rows=90 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.182..3.3 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))  (cost=0.25 rows=0.05) (actual time=0.00549..0.00549 rows=0.023 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00482..0.00484 rows=1 loops=3906)
+
+===== gangnam-5km-price-PDZ010000 rep 4
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=2.84..24.9 rows=90 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.249..3.48 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))  (cost=0.25 rows=0.05) (actual time=0.00542..0.00542 rows=0.023 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00473..0.00475 rows=1 loops=3906)
+
+===== gangnam-5km-price-PDZ010000 rep 5
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=2.77..25.8 rows=90 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.187..3.65 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.0276,37.4979))) <= 5000) and (h.latitude between 37.45293382089281 and 37.54286617910719) and (h.longitude between 126.97092296219382 and 127.08427703780619))  (cost=0.25 rows=0.05) (actual time=0.0056..0.0056 rows=0.023 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00493..0.00495 rows=1 loops=3906)
+
+===== hongcheon-1km-base rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=74.1..74.1 rows=29 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=74.1..74.1 rows=29 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=20.1..74 rows=29 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0306..36 rows=159734 loops=1)
+
+===== hongcheon-1km-base rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=75..75 rows=29 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=75..75 rows=29 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=19.5..75 rows=29 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0292..36.2 rows=159734 loops=1)
+
+===== hongcheon-1km-base rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=73.3..73.3 rows=29 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=73.3..73.3 rows=29 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=20.3..73.3 rows=29 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0314..36 rows=159734 loops=1)
+
+===== hongcheon-1km-base rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=76..76 rows=29 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=76..76 rows=29 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=20.7..76 rows=29 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0328..37.5 rows=159734 loops=1)
+
+===== hongcheon-1km-base rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=74.1..74.1 rows=29 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=74.1..74.1 rows=29 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=20.5..74 rows=29 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0316..36.6 rows=159734 loops=1)
+
+===== hongcheon-1km-clcd rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=58.3..58.3 rows=14 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=58.3..58.3 rows=14 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=25..58.2 rows=14 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0293..34.9 rows=159734 loops=1)
+
+===== hongcheon-1km-clcd rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=59.3..59.3 rows=14 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=59.3..59.3 rows=14 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=26..59.3 rows=14 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0321..36.4 rows=159734 loops=1)
+
+===== hongcheon-1km-clcd rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=56.4..56.4 rows=14 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=56.4..56.4 rows=14 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=24.7..56.4 rows=14 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0283..34.5 rows=159734 loops=1)
+
+===== hongcheon-1km-clcd rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=58.7..58.7 rows=14 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=58.7..58.7 rows=14 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=25.5..58.6 rows=14 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0316..35.7 rows=159734 loops=1)
+
+===== hongcheon-1km-clcd rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=59.4..59.4 rows=14 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=59.4..59.4 rows=14 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=26.2..59.4 rows=14 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0295..36.1 rows=159734 loops=1)
+
+===== hongcheon-1km-opennow rep 1
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=73.7..73.7 rows=1 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20.1..73.7 rows=1 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0291..36 rows=159734 loops=1)
+
+===== hongcheon-1km-opennow rep 2
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=73.1..73.1 rows=1 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.7..73 rows=1 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0318..36 rows=159734 loops=1)
+
+===== hongcheon-1km-opennow rep 3
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=74.2..74.2 rows=1 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.8..74.2 rows=1 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0281..35.9 rows=159734 loops=1)
+
+===== hongcheon-1km-opennow rep 4
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=72.9..72.9 rows=1 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.4..72.9 rows=1 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0332..35.7 rows=159734 loops=1)
+
+===== hongcheon-1km-opennow rep 5
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=73.9..73.9 rows=1 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20.5..73.9 rows=1 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0305..36.3 rows=159734 loops=1)
+
+===== hongcheon-1km-price-HE1110000 rep 1
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=3.69..6.63 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.164..0.88 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))  (cost=0.25 rows=0.05) (actual time=0.00558..0.00558 rows=980e-6 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00493..0.00495 rows=1 loops=1020)
+
+===== hongcheon-1km-price-HE1110000 rep 2
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=3.74..7.17 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.165..0.875 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))  (cost=0.25 rows=0.05) (actual time=0.0061..0.0061 rows=980e-6 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00538..0.0054 rows=1 loops=1020)
+
+===== hongcheon-1km-price-HE1110000 rep 3
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=4.04..6.97 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.191..0.935 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))  (cost=0.25 rows=0.05) (actual time=0.00584..0.00584 rows=980e-6 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00513..0.00515 rows=1 loops=1020)
+
+===== hongcheon-1km-price-HE1110000 rep 4
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=4.13..7.16 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.18..1.08 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))  (cost=0.25 rows=0.05) (actual time=0.00589..0.00589 rows=980e-6 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.0052..0.00522 rows=1 loops=1020)
+
+===== hongcheon-1km-price-HE1110000 rep 5
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=3.73..7.37 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.168..0.949 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))  (cost=0.25 rows=0.05) (actual time=0.00622..0.00622 rows=980e-6 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00548..0.0055 rows=1 loops=1020)
+
+===== hongcheon-1km-price-PDZ010000 rep 1
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=12.3..24.8 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.183..3.32 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))  (cost=0.25 rows=0.05) (actual time=0.00544..0.00544 rows=256e-6 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00477..0.00479 rows=1 loops=3906)
+
+===== hongcheon-1km-price-PDZ010000 rep 2
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=13.4..25.8 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.182..3.45 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))  (cost=0.25 rows=0.05) (actual time=0.00566..0.00566 rows=256e-6 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00495..0.00497 rows=1 loops=3906)
+
+===== hongcheon-1km-price-PDZ010000 rep 3
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=12.2..25.2 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.188..3.41 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))  (cost=0.25 rows=0.05) (actual time=0.00552..0.00552 rows=256e-6 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00487..0.00488 rows=1 loops=3906)
+
+===== hongcheon-1km-price-PDZ010000 rep 4
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=12.9..25.4 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.197..3.43 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))  (cost=0.25 rows=0.05) (actual time=0.00557..0.00557 rows=256e-6 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.0049..0.00492 rows=1 loops=3906)
+
+===== hongcheon-1km-price-PDZ010000 rep 5
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=13.7..26.2 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.202..3.62 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 1000) and (h.latitude between 37.68800676417857 and 37.70599323582144) and (h.longitude between 127.87743422085572 and 127.90016577914429))  (cost=0.25 rows=0.05) (actual time=0.00571..0.00571 rows=256e-6 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00502..0.00504 rows=1 loops=3906)
+
+===== hongcheon-20km-base rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=74.4..74.4 rows=88 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=74.4..74.4 rows=88 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=19.6..74.3 rows=88 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0324..35.5 rows=159734 loops=1)
+
+===== hongcheon-20km-base rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=73.3..73.3 rows=88 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=73.3..73.3 rows=88 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=19.6..73.2 rows=88 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0297..35.9 rows=159734 loops=1)
+
+===== hongcheon-20km-base rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=74.9..74.9 rows=88 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=74.9..74.9 rows=88 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=19.5..74.8 rows=88 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0287..36.4 rows=159734 loops=1)
+
+===== hongcheon-20km-base rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=73.7..73.7 rows=88 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=73.7..73.7 rows=88 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=19.4..73.6 rows=88 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0302..35.5 rows=159734 loops=1)
+
+===== hongcheon-20km-base rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=74..74 rows=88 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=73.9..74 rows=88 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=20.4..73.8 rows=88 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0296..36.5 rows=159734 loops=1)
+
+===== hongcheon-20km-clcd rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=59.2..59.2 rows=30 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=59.2..59.2 rows=30 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=24.8..59.2 rows=30 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0297..35.7 rows=159734 loops=1)
+
+===== hongcheon-20km-clcd rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=58.3..58.3 rows=30 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=58.3..58.3 rows=30 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=24.7..58.2 rows=30 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0287..35.4 rows=159734 loops=1)
+
+===== hongcheon-20km-clcd rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=69.3..69.3 rows=30 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=69.3..69.3 rows=30 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=28.6..69.3 rows=30 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0294..42.2 rows=159734 loops=1)
+
+===== hongcheon-20km-clcd rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=61.3..61.3 rows=30 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=61.3..61.3 rows=30 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=27.6..61.3 rows=30 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0286..38.1 rows=159734 loops=1)
+
+===== hongcheon-20km-clcd rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=60.1..60.1 rows=30 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=60.1..60.1 rows=30 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=25.4..60.1 rows=30 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0693..36.4 rows=159734 loops=1)
+
+===== hongcheon-20km-opennow rep 1
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=73.9..73.9 rows=7 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20.5..73.8 rows=7 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0305..36.4 rows=159734 loops=1)
+
+===== hongcheon-20km-opennow rep 2
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=74.6..74.6 rows=7 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=21.2..74.6 rows=7 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0519..36.8 rows=159734 loops=1)
+
+===== hongcheon-20km-opennow rep 3
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=75.8..75.8 rows=7 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.9..75.8 rows=7 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0288..36.6 rows=159734 loops=1)
+
+===== hongcheon-20km-opennow rep 4
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=75.3..75.3 rows=7 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20.2..75.3 rows=7 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0285..36.4 rows=159734 loops=1)
+
+===== hongcheon-20km-opennow rep 5
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=75.1..75.1 rows=7 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20.8..75.1 rows=7 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0354..36.9 rows=159734 loops=1)
+
+===== hongcheon-20km-price-HE1110000 rep 1
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=3.72..7.16 rows=2 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.168..0.914 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))  (cost=0.25 rows=0.05) (actual time=0.00605..0.00605 rows=0.00196 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00534..0.00536 rows=1 loops=1020)
+
+===== hongcheon-20km-price-HE1110000 rep 2
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=3.71..6.95 rows=2 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.167..0.909 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))  (cost=0.25 rows=0.05) (actual time=0.00585..0.00585 rows=0.00196 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00509..0.00511 rows=1 loops=1020)
+
+===== hongcheon-20km-price-HE1110000 rep 3
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=3.74..7.02 rows=2 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.2..0.931 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))  (cost=0.25 rows=0.05) (actual time=0.0059..0.0059 rows=0.00196 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00518..0.0052 rows=1 loops=1020)
+
+===== hongcheon-20km-price-HE1110000 rep 4
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=3.93..6.97 rows=2 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.214..0.994 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))  (cost=0.25 rows=0.05) (actual time=0.00579..0.00579 rows=0.00196 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00513..0.00515 rows=1 loops=1020)
+
+===== hongcheon-20km-price-HE1110000 rep 5
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=4.11..7.2 rows=2 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.2..0.965 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))  (cost=0.25 rows=0.05) (actual time=0.00605..0.00605 rows=0.00196 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00535..0.00537 rows=1 loops=1020)
+
+===== hongcheon-20km-price-PDZ010000 rep 1
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=10.4..27 rows=6 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.183..3.7 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))  (cost=0.25 rows=0.05) (actual time=0.00589..0.00589 rows=0.00154 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00519..0.00521 rows=1 loops=3906)
+
+===== hongcheon-20km-price-PDZ010000 rep 2
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=11.7..29.5 rows=6 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.204..4.19 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))  (cost=0.25 rows=0.05) (actual time=0.00641..0.00641 rows=0.00154 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00566..0.00568 rows=1 loops=3906)
+
+===== hongcheon-20km-price-PDZ010000 rep 3
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=16.6..41.3 rows=6 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.216..5.5 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))  (cost=0.25 rows=0.05) (actual time=0.0091..0.0091 rows=0.00154 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00806..0.00808 rows=1 loops=3906)
+
+===== hongcheon-20km-price-PDZ010000 rep 4
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=12.3..28.4 rows=6 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.208..4.34 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))  (cost=0.25 rows=0.05) (actual time=0.0061..0.0061 rows=0.00154 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00535..0.00537 rows=1 loops=3906)
+
+===== hongcheon-20km-price-PDZ010000 rep 5
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=12.2..30.3 rows=6 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.206..4.35 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 20000) and (h.latitude between 37.517135283571236 and 37.87686471642877) and (h.longitude between 127.66148419469143 and 128.11611580530857))  (cost=0.25 rows=0.05) (actual time=0.00657..0.00657 rows=0.00154 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00578..0.0058 rows=1 loops=3906)
+
+===== hongcheon-5km-base rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=75.2..75.2 rows=52 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=75.2..75.2 rows=52 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=19.5..75.1 rows=52 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0305..36 rows=159734 loops=1)
+
+===== hongcheon-5km-base rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=76.2..76.2 rows=52 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=76.2..76.2 rows=52 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=19.8..76.1 rows=52 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0298..36.8 rows=159734 loops=1)
+
+===== hongcheon-5km-base rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=72.2..72.2 rows=52 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=72.2..72.2 rows=52 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=20..72.1 rows=52 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0309..35.9 rows=159734 loops=1)
+
+===== hongcheon-5km-base rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=76.7..76.7 rows=52 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=76.7..76.7 rows=52 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=21.2..76.6 rows=52 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0301..37.4 rows=159734 loops=1)
+
+===== hongcheon-5km-base rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=81.1..81.1 rows=52 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=81.1..81.1 rows=52 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=26.2..81 rows=52 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0312..42.1 rows=159734 loops=1)
+
+===== hongcheon-5km-clcd rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=57.3..57.3 rows=25 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=57.3..57.3 rows=25 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=24.8..57.2 rows=25 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.029..34.8 rows=159734 loops=1)
+
+===== hongcheon-5km-clcd rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=60.8..60.8 rows=25 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=60.8..60.8 rows=25 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=26.4..60.8 rows=25 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0292..36.7 rows=159734 loops=1)
+
+===== hongcheon-5km-clcd rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=70.6..70.6 rows=25 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=70.6..70.6 rows=25 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=26.1..70.6 rows=25 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.03..41.1 rows=159734 loops=1)
+
+===== hongcheon-5km-clcd rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=60.3..60.3 rows=25 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=60.3..60.3 rows=25 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=27..60.2 rows=25 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.04..36.6 rows=159734 loops=1)
+
+===== hongcheon-5km-clcd rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=59.6..59.6 rows=25 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=59.6..59.6 rows=25 loops=1)
+        -> Filter: ((hospital.cl_cd = '31') and (hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=26.9..59.6 rows=25 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0319..36.4 rows=159734 loops=1)
+
+===== hongcheon-5km-opennow rep 1
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=72.8..72.8 rows=1 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.5..72.8 rows=1 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0472..35.4 rows=159734 loops=1)
+
+===== hongcheon-5km-opennow rep 2
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=74.8..74.8 rows=1 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20.6..74.8 rows=1 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0324..36.3 rows=159734 loops=1)
+
+===== hongcheon-5km-opennow rep 3
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=72.6..72.6 rows=1 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=19.9..72.6 rows=1 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0318..35.7 rows=159734 loops=1)
+
+===== hongcheon-5km-opennow rep 4
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=76.5..76.5 rows=1 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=21.3..76.5 rows=1 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0312..37.6 rows=159734 loops=1)
+
+===== hongcheon-5km-opennow rep 5
+-> Sort: distance, ykiho  (cost=16428 rows=156023) (actual time=74.1..74.1 rows=1 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=20.6..74.1 rows=1 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0309..36.3 rows=159734 loops=1)
+
+===== hongcheon-5km-price-HE1110000 rep 1
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=5.09..9.9 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.184..1.32 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))  (cost=0.25 rows=0.05) (actual time=0.00834..0.00834 rows=980e-6 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00726..0.00728 rows=1 loops=1020)
+
+===== hongcheon-5km-price-HE1110000 rep 2
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=4.4..7.34 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.166..0.997 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))  (cost=0.25 rows=0.05) (actual time=0.00615..0.00615 rows=980e-6 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00542..0.00544 rows=1 loops=1020)
+
+===== hongcheon-5km-price-HE1110000 rep 3
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=3.68..6.56 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.164..0.837 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))  (cost=0.25 rows=0.05) (actual time=0.00555..0.00555 rows=980e-6 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.0049..0.00492 rows=1 loops=1020)
+
+===== hongcheon-5km-price-HE1110000 rep 4
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=3.96..7.31 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.163..0.963 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))  (cost=0.25 rows=0.05) (actual time=0.00613..0.00613 rows=980e-6 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00541..0.00543 rows=1 loops=1020)
+
+===== hongcheon-5km-price-HE1110000 rep 5
+-> Nested loop inner join  (cost=1284 rows=91.7) (actual time=3.76..6.85 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='HE1110000')  (cost=642 rows=1834) (actual time=0.165..0.938 rows=1020 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))  (cost=0.25 rows=0.05) (actual time=0.00573..0.00573 rows=980e-6 loops=1020)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00507..0.00508 rows=1 loops=1020)
+
+===== hongcheon-5km-price-PDZ010000 rep 1
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=12.9..25.3 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.188..3.42 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))  (cost=0.25 rows=0.05) (actual time=0.00553..0.00553 rows=256e-6 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00484..0.00486 rows=1 loops=3906)
+
+===== hongcheon-5km-price-PDZ010000 rep 2
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=12.2..24.3 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.187..3.22 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))  (cost=0.25 rows=0.05) (actual time=0.00533..0.00533 rows=256e-6 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00471..0.00472 rows=1 loops=3906)
+
+===== hongcheon-5km-price-PDZ010000 rep 3
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=12.2..25.2 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.187..3.35 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))  (cost=0.25 rows=0.05) (actual time=0.00553..0.00553 rows=256e-6 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00485..0.00487 rows=1 loops=3906)
+
+===== hongcheon-5km-price-PDZ010000 rep 4
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=12.3..25 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.185..3.33 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))  (cost=0.25 rows=0.05) (actual time=0.00548..0.00548 rows=256e-6 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00482..0.00484 rows=1 loops=3906)
+
+===== hongcheon-5km-price-PDZ010000 rep 5
+-> Nested loop inner join  (cost=5458 rows=427) (actual time=12.7..25.5 rows=1 loops=1)
+    -> Index lookup on p using uk_nonpay_price_snapshot_code_ykiho (snapshot_id=12, npay_cd='PDZ010000')  (cost=2466 rows=8548) (actual time=0.22..3.43 rows=3906 loops=1)
+    -> Filter: ((st_distance_sphere(point(h.longitude,h.latitude),<cache>(point(127.8888,37.697))) <= 5000) and (h.latitude between 37.65203382089281 and 37.741966179107195) and (h.longitude between 127.83197110093388 and 127.94562889906612))  (cost=0.25 rows=0.05) (actual time=0.00558..0.00558 rows=256e-6 loops=3906)
+        -> Single-row index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=0.00488..0.0049 rows=1 loops=3906)
+
+===== gangnam-1km-base-nobox rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=75.4..75.5 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=75.4..75.5 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000))  (cost=16428 rows=156023) (actual time=20.6..73.9 rows=944 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0317..36.1 rows=159734 loops=1)
+
+===== gangnam-1km-base-nobox rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=77.9..77.9 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=77.9..77.9 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000))  (cost=16428 rows=156023) (actual time=20.7..76.3 rows=944 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0294..36.8 rows=159734 loops=1)
+
+===== gangnam-1km-base-nobox rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=76.3..76.4 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=76.3..76.3 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000))  (cost=16428 rows=156023) (actual time=19.6..74.1 rows=944 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0293..35.8 rows=159734 loops=1)
+
+===== gangnam-1km-base-nobox rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=73.7..73.7 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=73.7..73.7 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000))  (cost=16428 rows=156023) (actual time=19.9..72 rows=944 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0269..35.2 rows=159734 loops=1)
+
+===== gangnam-1km-base-nobox rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=77.5..77.5 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=77.5..77.5 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 1000))  (cost=16428 rows=156023) (actual time=23.1..75.9 rows=944 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0334..38.1 rows=159734 loops=1)
+
+===== gangnam-1km-base-nodist rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=66.2..66.2 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=66.2..66.2 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=19.5..64.2 rows=992 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0307..35.3 rows=159734 loops=1)
+
+===== gangnam-1km-base-nodist rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=64.7..64.7 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=64.7..64.7 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=19.5..62.8 rows=992 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0295..34.9 rows=159734 loops=1)
+
+===== gangnam-1km-base-nodist rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=65.8..65.9 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=65.8..65.9 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=20..64 rows=992 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0338..35.5 rows=159734 loops=1)
+
+===== gangnam-1km-base-nodist rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=64.8..64.9 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=64.8..64.9 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=19.4..63 rows=992 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0293..34.9 rows=159734 loops=1)
+
+===== gangnam-1km-base-nodist rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=65.2..65.3 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=65.2..65.3 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.488906764178566 and 37.50689323582144) and (hospital.longitude between 127.0162645930964 and 127.03893540690362))  (cost=16428 rows=156023) (actual time=19.8..63.4 rows=992 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0289..35.1 rows=159734 loops=1)
+
+===== gangnam-20km-base-nobox rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=106..106 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=106..106 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000))  (cost=16428 rows=156023) (actual time=19.6..76 rows=25400 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0289..36.4 rows=159734 loops=1)
+
+===== gangnam-20km-base-nobox rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=104..105 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=104..105 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000))  (cost=16428 rows=156023) (actual time=19.9..76.3 rows=25400 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0286..36.8 rows=159734 loops=1)
+
+===== gangnam-20km-base-nobox rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=107..107 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=107..107 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000))  (cost=16428 rows=156023) (actual time=19.8..74.7 rows=25400 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0294..36.6 rows=159734 loops=1)
+
+===== gangnam-20km-base-nobox rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=101..101 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=101..101 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000))  (cost=16428 rows=156023) (actual time=19.3..74.1 rows=25400 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0292..36 rows=159734 loops=1)
+
+===== gangnam-20km-base-nobox rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=107..107 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=107..107 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 20000))  (cost=16428 rows=156023) (actual time=19.4..78 rows=25400 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0299..36.4 rows=159734 loops=1)
+
+===== gangnam-20km-base-nodist rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=129..129 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=129..129 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=19.7..83.9 rows=27070 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.031..39.6 rows=159734 loops=1)
+
+===== gangnam-20km-base-nodist rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=113..113 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=113..113 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=22.3..78 rows=27070 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0346..38.6 rows=159734 loops=1)
+
+===== gangnam-20km-base-nodist rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=109..109 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=109..109 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=19..74.7 rows=27070 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0326..35.6 rows=159734 loops=1)
+
+===== gangnam-20km-base-nodist rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=109..109 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=109..109 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=19.1..74.5 rows=27070 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0285..35.6 rows=159734 loops=1)
+
+===== gangnam-20km-base-nodist rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=109..110 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=109..110 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.318035283571234 and 37.67776471642877) and (hospital.longitude between 126.8008916432658 and 127.25430835673421))  (cost=16428 rows=156023) (actual time=20.8..75.6 rows=27070 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0301..36.8 rows=159734 loops=1)
+
+===== gangnam-5km-base-nobox rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=79.3..79.4 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=79.3..79.3 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000))  (cost=16428 rows=156023) (actual time=20.2..73.8 rows=4931 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0335..36.4 rows=159734 loops=1)
+
+===== gangnam-5km-base-nobox rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=79.9..80 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=79.9..80 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000))  (cost=16428 rows=156023) (actual time=20.4..74.5 rows=4931 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0322..36.8 rows=159734 loops=1)
+
+===== gangnam-5km-base-nobox rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=79.7..79.8 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=79.7..79.7 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000))  (cost=16428 rows=156023) (actual time=19.7..73.8 rows=4931 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0312..36 rows=159734 loops=1)
+
+===== gangnam-5km-base-nobox rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=79.5..79.6 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=79.5..79.6 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000))  (cost=16428 rows=156023) (actual time=19.8..74.1 rows=4931 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0298..36 rows=159734 loops=1)
+
+===== gangnam-5km-base-nobox rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=80.2..80.3 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=80.2..80.3 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.0276,37.4979))) <= 5000))  (cost=16428 rows=156023) (actual time=19.8..74.7 rows=4931 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0301..36.5 rows=159734 loops=1)
+
+===== gangnam-5km-base-nodist rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=120..120 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=120..120 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=28.6..106 rows=5424 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0455..56.3 rows=159734 loops=1)
+
+===== gangnam-5km-base-nodist rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=73.7..73.8 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=73.7..73.8 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=19.3..66.7 rows=5424 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0288..35.1 rows=159734 loops=1)
+
+===== gangnam-5km-base-nodist rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=75.6..75.6 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=75.6..75.6 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=19.9..68.2 rows=5424 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0303..36.1 rows=159734 loops=1)
+
+===== gangnam-5km-base-nodist rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=74.3..74.4 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=74.3..74.4 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=19.3..67.1 rows=5424 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0282..35.5 rows=159734 loops=1)
+
+===== gangnam-5km-base-nodist rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=74.8..74.9 rows=500 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=74.8..74.9 rows=500 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.45293382089281 and 37.54286617910719) and (hospital.longitude between 126.97092296219382 and 127.08427703780619))  (cost=16428 rows=156023) (actual time=18.9..67.6 rows=5424 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0304..35.3 rows=159734 loops=1)
+
+===== hongcheon-1km-base-nobox rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=73.8..73.8 rows=29 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=73.8..73.8 rows=29 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000))  (cost=16428 rows=156023) (actual time=19.9..73.8 rows=29 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0292..36.2 rows=159734 loops=1)
+
+===== hongcheon-1km-base-nobox rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=72.2..72.3 rows=29 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=72.2..72.3 rows=29 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000))  (cost=16428 rows=156023) (actual time=19.7..72.2 rows=29 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0322..35.8 rows=159734 loops=1)
+
+===== hongcheon-1km-base-nobox rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=73.6..73.6 rows=29 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=73.6..73.6 rows=29 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000))  (cost=16428 rows=156023) (actual time=19.8..73.5 rows=29 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0312..35.9 rows=159734 loops=1)
+
+===== hongcheon-1km-base-nobox rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=74.2..74.2 rows=29 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=74.2..74.2 rows=29 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000))  (cost=16428 rows=156023) (actual time=20.3..74.1 rows=29 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0284..36 rows=159734 loops=1)
+
+===== hongcheon-1km-base-nobox rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=72.9..72.9 rows=29 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=72.9..72.9 rows=29 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 1000))  (cost=16428 rows=156023) (actual time=19.8..72.8 rows=29 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0301..35.7 rows=159734 loops=1)
+
+===== hongcheon-1km-base-nodist rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=61.2..61.2 rows=45 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=61.2..61.2 rows=45 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=19.3..61 rows=45 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0323..34.5 rows=159734 loops=1)
+
+===== hongcheon-1km-base-nodist rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=60.8..60.8 rows=45 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=60.8..60.8 rows=45 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=19.7..60.6 rows=45 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0287..34.7 rows=159734 loops=1)
+
+===== hongcheon-1km-base-nodist rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=61.4..61.4 rows=45 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=61.4..61.4 rows=45 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=19.7..61.3 rows=45 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0321..34.9 rows=159734 loops=1)
+
+===== hongcheon-1km-base-nodist rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=60.5..60.5 rows=45 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=60.4..60.5 rows=45 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=19.4..60.3 rows=45 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0282..34.5 rows=159734 loops=1)
+
+===== hongcheon-1km-base-nodist rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=62.2..62.2 rows=45 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=62.2..62.2 rows=45 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.68800676417857 and 37.70599323582144) and (hospital.longitude between 127.87743422085572 and 127.90016577914429))  (cost=16428 rows=156023) (actual time=20.4..62 rows=45 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0301..35.6 rows=159734 loops=1)
+
+===== hongcheon-20km-base-nobox rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=73.2..73.3 rows=88 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=73.2..73.3 rows=88 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000))  (cost=16428 rows=156023) (actual time=19.4..73.1 rows=88 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0287..35.5 rows=159734 loops=1)
+
+===== hongcheon-20km-base-nobox rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=73.2..73.2 rows=88 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=73.2..73.2 rows=88 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000))  (cost=16428 rows=156023) (actual time=19.8..73.1 rows=88 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0304..35.9 rows=159734 loops=1)
+
+===== hongcheon-20km-base-nobox rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=73.1..73.1 rows=88 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=73.1..73.1 rows=88 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000))  (cost=16428 rows=156023) (actual time=19.3..73 rows=88 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0303..35.6 rows=159734 loops=1)
+
+===== hongcheon-20km-base-nobox rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=72.8..72.9 rows=88 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=72.8..72.9 rows=88 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000))  (cost=16428 rows=156023) (actual time=19.4..72.7 rows=88 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0288..35.6 rows=159734 loops=1)
+
+===== hongcheon-20km-base-nobox rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=94.5..94.6 rows=88 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=94.5..94.5 rows=88 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 20000))  (cost=16428 rows=156023) (actual time=22..94.4 rows=88 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0303..44.1 rows=159734 loops=1)
+
+===== hongcheon-20km-base-nodist rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=66.8..66.8 rows=303 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=66.8..66.8 rows=303 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=19.3..66.4 rows=303 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0304..34.5 rows=159734 loops=1)
+
+===== hongcheon-20km-base-nodist rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=75.9..75.9 rows=303 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=75.9..75.9 rows=303 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=21.7..75.3 rows=303 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0297..39.3 rows=159734 loops=1)
+
+===== hongcheon-20km-base-nodist rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=67.6..67.7 rows=303 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=67.6..67.7 rows=303 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=19.2..67.2 rows=303 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.029..34.6 rows=159734 loops=1)
+
+===== hongcheon-20km-base-nodist rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=68.8..68.8 rows=303 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=68.8..68.8 rows=303 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=19.2..68.3 rows=303 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0291..35.3 rows=159734 loops=1)
+
+===== hongcheon-20km-base-nodist rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=67.5..67.5 rows=303 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=67.5..67.5 rows=303 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.517135283571236 and 37.87686471642877) and (hospital.longitude between 127.66148419469143 and 128.11611580530857))  (cost=16428 rows=156023) (actual time=20..67.1 rows=303 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0336..35.3 rows=159734 loops=1)
+
+===== hongcheon-5km-base-nobox rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=71.9..71.9 rows=52 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=71.9..71.9 rows=52 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000))  (cost=16428 rows=156023) (actual time=19.8..71.8 rows=52 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0285..35.4 rows=159734 loops=1)
+
+===== hongcheon-5km-base-nobox rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=72.9..72.9 rows=52 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=72.9..72.9 rows=52 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000))  (cost=16428 rows=156023) (actual time=20.3..72.8 rows=52 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0281..36.1 rows=159734 loops=1)
+
+===== hongcheon-5km-base-nobox rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=72.3..72.3 rows=52 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=72.3..72.3 rows=52 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000))  (cost=16428 rows=156023) (actual time=19.8..72.3 rows=52 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0296..35.6 rows=159734 loops=1)
+
+===== hongcheon-5km-base-nobox rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=75.4..75.4 rows=52 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=75.4..75.4 rows=52 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000))  (cost=16428 rows=156023) (actual time=21..75.3 rows=52 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0291..37.8 rows=159734 loops=1)
+
+===== hongcheon-5km-base-nobox rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=76.6..76.6 rows=52 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=76.6..76.6 rows=52 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (st_distance_sphere(point(hospital.longitude,hospital.latitude),<cache>(point(127.8888,37.697))) <= 5000))  (cost=16428 rows=156023) (actual time=19.9..76.5 rows=52 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0339..36.4 rows=159734 loops=1)
+
+===== hongcheon-5km-base-nodist rep 1
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=62.3..62.3 rows=53 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=62.3..62.3 rows=53 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=19.5..62.1 rows=53 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0291..34.4 rows=159734 loops=1)
+
+===== hongcheon-5km-base-nodist rep 2
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=62.8..62.8 rows=53 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=62.8..62.8 rows=53 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=19.4..62.6 rows=53 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0295..34.7 rows=159734 loops=1)
+
+===== hongcheon-5km-base-nodist rep 3
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=62.4..62.4 rows=53 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=62.4..62.4 rows=53 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=19.4..62.3 rows=53 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0331..34.5 rows=159734 loops=1)
+
+===== hongcheon-5km-base-nodist rep 4
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=62.9..62.9 rows=53 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=62.9..62.9 rows=53 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=19.6..62.7 rows=53 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0292..34.7 rows=159734 loops=1)
+
+===== hongcheon-5km-base-nodist rep 5
+-> Limit: 500 row(s)  (cost=16428 rows=500) (actual time=62.8..62.8 rows=53 loops=1)
+    -> Sort: distance, ykiho, limit input to 500 row(s) per chunk  (cost=16428 rows=156023) (actual time=62.8..62.8 rows=53 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.latitude between 37.65203382089281 and 37.741966179107195) and (hospital.longitude between 127.83197110093388 and 127.94562889906612))  (cost=16428 rows=156023) (actual time=19.2..62.6 rows=53 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0302..34.8 rows=159734 loops=1)
+
+===== count-snapshot rep 1
+-> Aggregate: count(0)  (cost=17988 rows=1) (actual time=22.9..22.9 rows=1 loops=1)
+    -> Filter: (hospital.snapshot_id = 7)  (cost=16428 rows=15602) (actual time=0.0194..21.1 rows=79867 loops=1)
+        -> Covering index scan on hospital using uk_hospital_ykiho_snapshot  (cost=16428 rows=156023) (actual time=0.0164..15.8 rows=159734 loops=1)
+
+===== count-snapshot rep 2
+-> Aggregate: count(0)  (cost=17988 rows=1) (actual time=22.5..22.5 rows=1 loops=1)
+    -> Filter: (hospital.snapshot_id = 7)  (cost=16428 rows=15602) (actual time=0.0191..20.7 rows=79867 loops=1)
+        -> Covering index scan on hospital using uk_hospital_ykiho_snapshot  (cost=16428 rows=156023) (actual time=0.0162..15.6 rows=159734 loops=1)
+
+===== count-snapshot rep 3
+-> Aggregate: count(0)  (cost=17988 rows=1) (actual time=22..22 rows=1 loops=1)
+    -> Filter: (hospital.snapshot_id = 7)  (cost=16428 rows=15602) (actual time=0.0201..20.3 rows=79867 loops=1)
+        -> Covering index scan on hospital using uk_hospital_ykiho_snapshot  (cost=16428 rows=156023) (actual time=0.0171..15.3 rows=159734 loops=1)
+
+===== count-snapshot rep 4
+-> Aggregate: count(0)  (cost=17988 rows=1) (actual time=22.3..22.3 rows=1 loops=1)
+    -> Filter: (hospital.snapshot_id = 7)  (cost=16428 rows=15602) (actual time=0.0189..20.6 rows=79867 loops=1)
+        -> Covering index scan on hospital using uk_hospital_ykiho_snapshot  (cost=16428 rows=156023) (actual time=0.0162..15.4 rows=159734 loops=1)
+
+===== count-snapshot rep 5
+-> Aggregate: count(0)  (cost=17988 rows=1) (actual time=22.6..22.6 rows=1 loops=1)
+    -> Filter: (hospital.snapshot_id = 7)  (cost=16428 rows=15602) (actual time=0.0193..20.8 rows=79867 loops=1)
+        -> Covering index scan on hospital using uk_hospital_ykiho_snapshot  (cost=16428 rows=156023) (actual time=0.0166..15.4 rows=159734 loops=1)
+
+===== detail-targets rep 1
+-> Sort: hospital.ykiho  (cost=16428 rows=156023) (actual time=32.6..32.7 rows=4222 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=12.9..28.9 rows=4222 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0245..21.6 rows=159734 loops=1)
+
+===== detail-targets rep 2
+-> Sort: hospital.ykiho  (cost=16428 rows=156023) (actual time=33.2..33.4 rows=4222 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=12.8..30.1 rows=4222 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0217..22.6 rows=159734 loops=1)
+
+===== detail-targets rep 3
+-> Sort: hospital.ykiho  (cost=16428 rows=156023) (actual time=34.2..34.3 rows=4222 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=13.2..31.1 rows=4222 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0227..23.2 rows=159734 loops=1)
+
+===== detail-targets rep 4
+-> Sort: hospital.ykiho  (cost=16428 rows=156023) (actual time=32.6..32.7 rows=4222 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=13.2..29.4 rows=4222 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0262..22 rows=159734 loops=1)
+
+===== detail-targets rep 5
+-> Sort: hospital.ykiho  (cost=16428 rows=156023) (actual time=35.6..35.8 rows=4222 loops=1)
+    -> Filter: ((hospital.snapshot_id = 7) and (hospital.cl_cd in ('01','11','21','28','29','41','92')))  (cost=16428 rows=156023) (actual time=14.9..32.5 rows=4222 loops=1)
+        -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0316..24.4 rows=159734 loops=1)
+
+===== regions rep 1
+-> Table scan on <temporary>  (actual time=100..101 rows=3824 loops=1)
+    -> Aggregate using temporary table  (actual time=100..100 rows=3824 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.sggu_cd is not null) and (hospital.latitude is not null) and (hospital.longitude is not null))  (cost=16428 rows=11374) (actual time=18.7..41.8 rows=79859 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0259..34 rows=159734 loops=1)
+
+===== regions rep 2
+-> Table scan on <temporary>  (actual time=106..107 rows=3824 loops=1)
+    -> Aggregate using temporary table  (actual time=106..106 rows=3824 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.sggu_cd is not null) and (hospital.latitude is not null) and (hospital.longitude is not null))  (cost=16428 rows=11374) (actual time=24.2..47.7 rows=79859 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0231..39.2 rows=159734 loops=1)
+
+===== regions rep 3
+-> Table scan on <temporary>  (actual time=110..110 rows=3824 loops=1)
+    -> Aggregate using temporary table  (actual time=110..110 rows=3824 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.sggu_cd is not null) and (hospital.latitude is not null) and (hospital.longitude is not null))  (cost=16428 rows=11374) (actual time=17.5..44 rows=79859 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0249..36 rows=159734 loops=1)
+
+===== regions rep 4
+-> Table scan on <temporary>  (actual time=96.7..97.3 rows=3824 loops=1)
+    -> Aggregate using temporary table  (actual time=96.7..96.7 rows=3824 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.sggu_cd is not null) and (hospital.latitude is not null) and (hospital.longitude is not null))  (cost=16428 rows=11374) (actual time=18.6..41.4 rows=79859 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0262..33.5 rows=159734 loops=1)
+
+===== regions rep 5
+-> Table scan on <temporary>  (actual time=91.9..92.6 rows=3824 loops=1)
+    -> Aggregate using temporary table  (actual time=91.9..91.9 rows=3824 loops=1)
+        -> Filter: ((hospital.snapshot_id = 7) and (hospital.sggu_cd is not null) and (hospital.latitude is not null) and (hospital.longitude is not null))  (cost=16428 rows=11374) (actual time=17..39.1 rows=79859 loops=1)
+            -> Table scan on hospital  (cost=16428 rows=156023) (actual time=0.0268..31.8 rows=159734 loops=1)
+
+===== unmatched-ykiho rep 1
+-> Aggregate: count(distinct p.ykiho)  (cost=54305 rows=1) (actual time=71..71 rows=1 loops=1)
+    -> Nested loop antijoin  (cost=44704 rows=96008) (actual time=71..71 rows=0 loops=1)
+        -> Covering index lookup on p using idx_nonpay_price_snapshot_ykiho (snapshot_id=12)  (cost=11101 rows=96008) (actual time=0.0331..23 rows=194022 loops=1)
+        -> Single-row covering index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=189e-6..189e-6 rows=1 loops=194022)
+
+===== unmatched-ykiho rep 2
+-> Aggregate: count(distinct p.ykiho)  (cost=54305 rows=1) (actual time=71.4..71.4 rows=1 loops=1)
+    -> Nested loop antijoin  (cost=44704 rows=96008) (actual time=71.4..71.4 rows=0 loops=1)
+        -> Covering index lookup on p using idx_nonpay_price_snapshot_ykiho (snapshot_id=12)  (cost=11101 rows=96008) (actual time=0.0308..23.4 rows=194022 loops=1)
+        -> Single-row covering index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=189e-6..189e-6 rows=1 loops=194022)
+
+===== unmatched-ykiho rep 3
+-> Aggregate: count(distinct p.ykiho)  (cost=54305 rows=1) (actual time=71.9..71.9 rows=1 loops=1)
+    -> Nested loop antijoin  (cost=44704 rows=96008) (actual time=71.9..71.9 rows=0 loops=1)
+        -> Covering index lookup on p using idx_nonpay_price_snapshot_ykiho (snapshot_id=12)  (cost=11101 rows=96008) (actual time=0.0317..23.5 rows=194022 loops=1)
+        -> Single-row covering index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=190e-6..190e-6 rows=1 loops=194022)
+
+===== unmatched-ykiho rep 4
+-> Aggregate: count(distinct p.ykiho)  (cost=54305 rows=1) (actual time=70.1..70.1 rows=1 loops=1)
+    -> Nested loop antijoin  (cost=44704 rows=96008) (actual time=70.1..70.1 rows=0 loops=1)
+        -> Covering index lookup on p using idx_nonpay_price_snapshot_ykiho (snapshot_id=12)  (cost=11101 rows=96008) (actual time=0.0355..22.7 rows=194022 loops=1)
+        -> Single-row covering index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=186e-6..186e-6 rows=1 loops=194022)
+
+===== unmatched-ykiho rep 5
+-> Aggregate: count(distinct p.ykiho)  (cost=54305 rows=1) (actual time=70.7..70.7 rows=1 loops=1)
+    -> Nested loop antijoin  (cost=44704 rows=96008) (actual time=70.7..70.7 rows=0 loops=1)
+        -> Covering index lookup on p using idx_nonpay_price_snapshot_ykiho (snapshot_id=12)  (cost=11101 rows=96008) (actual time=0.0314..23.1 rows=194022 loops=1)
+        -> Single-row covering index lookup on h using uk_hospital_ykiho_snapshot (ykiho=p.ykiho, snapshot_id=7)  (cost=0.25 rows=1) (actual time=187e-6..187e-6 rows=1 loops=194022)
+
