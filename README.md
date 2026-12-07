@@ -58,8 +58,9 @@ Spring Data JPA의 `saveAll()`은 엔티티별로 `save()`를 호출합니다. �
 #### 반경 검색과 병원별 가격 조회
 
 - **반경 검색** — 위도·경도 `BETWEEN` 조건으로 Bounding Box 안의 후보를 좁히고, MySQL `ST_Distance_Sphere`로 원의 실제 반경에 포함되는지 판정합니다. [병원 반경 조회 SQL](src/main/java/dev/chhun/hospitalcompare/hospital/repository/HospitalQueryRepository.java)
+- **위치 인덱스** — 인덱스가 없을 때 반경 조회는 반경과 관계없이 두 스냅샷의 159,734행을 모두 읽었습니다. `(snapshot_id, latitude, longitude)` 복합 인덱스를 추가해 ACTIVE 스냅샷의 위도 범위만 B+Tree에서 읽고, 경도와 거리 조건은 인덱스 항목 단계(ICP)에서 거르도록 했습니다. 같은 데이터에서 1km 조회는 강남역 75.6 → 6.39ms, 홍천읍 74.1 → 0.34ms가 됐습니다. 후보가 넓은 강남역 20km는 옵티마이저가 테이블 스캔을 유지합니다. [측정 조건과 결과](docs/benchmark-results.md#1차-측정-병원-위치-조건-쿼리와-위치-인덱스) · [선택 근거와 대안](docs/technical-decisions.md#adr-003-위치-검색과-집계의-성능-개선-조건) · [기존 스키마 변경 테스트](src/test/java/dev/chhun/hospitalcompare/hospital/entity/HospitalLocationIndexEvolutionTest.java)
 - **병원별 가격 조회** — 기존 유니크 키 `(snapshot_id, npay_cd, ykiho)`의 가운데 열인 `npay_cd`는 병원 상세의 조회 조건에 없습니다. `snapshot_id`와 `ykiho`가 인덱스의 선두에서 이어지도록 별도 복합 인덱스를 추가했습니다. Testcontainers에서 이전 가격 테이블을 재현한 뒤 인덱스가 생성되고 컬럼 순서가 맞는지 검사합니다. [MySQL 복합 인덱스](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [기존 스키마 변경 테스트](src/test/java/dev/chhun/hospitalcompare/nonpay/entity/NonpayPriceIndexEvolutionTest.java)
 
 ![Bounding Box와 실제 반경의 관계, 병원별 비급여 조회 조건에 대응하는 복합 인덱스](docs/hospital-query.png)
 
-[상세 설계와 트레이드오프](docs/technical-decisions.md) · [적재 성능과 조회 실행 계획 검증 계획](docs/benchmark-results.md)
+[상세 설계와 트레이드오프](docs/technical-decisions.md) · [적재 성능 검증 계획과 조회 실행 계획 측정](docs/benchmark-results.md)

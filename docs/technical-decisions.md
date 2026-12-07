@@ -74,30 +74,70 @@
 
 ## ADR-003 위치 검색과 집계의 성능 개선 조건
 
-- **작성일 · 수정일** 2026-12-06 · 2026-12-06
-- **상태** Proposed
-- **문제와 배경** 반경 검색은 후보 범위와 좌표 분포에 따라 조인·거리 계산·정렬 비용이 달라질 수 있다. 항목 검색의 공개 기관 수와 가격 비교의 전체 반경 기준값에도 계산 비용이 있다. 대표 데이터에서 어떤 비용이 병목인지 보여주는 실행 계획과 부하 결과가 필요하다.
-- **요구사항 및 제약** 반경 밖 제외, 정렬 순서, ACTIVE 범위, `openNow` 필터 전 기준값 의미를 유지한다. 저장·삭제 비용과 데이터 정합성도 함께 비교한다.
+- **작성일 · 수정일** 2026-12-06 · 2026-12-08
+- **상태** Accepted(병원 위치 인덱스 `idx_hospital_snapshot_lat_lng`). 항목별 공개 수 사전 집계 같은 집계 개선은 측정 전이라 결정하지 않았다.
+- **문제와 배경** 반경 검색은 후보 범위와 좌표 분포에 따라 조인·거리 계산·정렬 비용이 달라질 수 있다. 항목 검색의 공개 기관 수와 가격 비교의 전체 반경 기준값에도 계산 비용이 있다. 2026-12-08 [EXP-003 1차 측정](benchmark-results.md#1차-측정-병원-위치-조건-쿼리와-위치-인덱스)에서 병원 반경 조회는 위치·반경과 관계없이 두 스냅샷의 159,734행을 모두 읽었다. 1km 조회도 58.7~75.6ms가 걸렸다.
+- **요구사항 및 제약** 반경 밖 제외, 정렬 순서, ACTIVE 범위, `openNow` 필터 전 기준값 의미를 유지한다. 저장·삭제 비용과 데이터 정합성도 함께 비교한다. 유니크 키 `(ykiho, snapshot_id)`는 upsert와 비급여 가격·상세의 ykiho 조인에 쓰므로 유지한다.
 
 ### 원인과 내부 동작
 
-`BoundingBox`는 위·경도 범위로 후보를 정하고 `ST_Distance_Sphere`는 원 안의 구면 거리를 판정한다. 병원 기본 조회의 유니크 키는 `(ykiho, snapshot_id)` 순서다. `snapshot_id`만 사용하는 조회에 이 키의 왼쪽 접두사가 맞지 않으므로 실제 접근 경로는 실행 계획에서 확인한다. 비급여 가격의 `(snapshot_id, npay_cd, ykiho)`는 항목 단위 조회에, `idx_nonpay_price_snapshot_ykiho`는 병원별 가격의 조회 조건에 대응한다. 인덱스 선택, 처리 행 수와 개선 폭은 DB의 분포와 쿼리별로 확인해야 한다. [MySQL 복합 인덱스](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html)
+`BoundingBox`는 위·경도 범위로 후보를 정하고 `ST_Distance_Sphere`는 원 안의 구면 거리를 판정한다. 변경 전 hospital의 보조 인덱스는 유니크 키 `(ykiho, snapshot_id)` 하나였다. 반경 조건과 `snapshot_id` 조건은 이 키의 왼쪽 접두사에 맞지 않아 반경 조회 18개가 모두 테이블 스캔이었다. 비급여 가격의 `(snapshot_id, npay_cd, ykiho)`는 항목 단위 조회에, `idx_nonpay_price_snapshot_ykiho`는 병원별 가격의 조회 조건에 대응한다. [MySQL 복합 인덱스](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html)
+
+반경 SQL은 안쪽 파생 테이블에서 박스와 종별 조건을 걸고, 바깥에서 `distance <= 반경`을 건다. MySQL은 이 파생 테이블을 바깥 쿼리에 병합한다(`derived_merge=on`). MySQL 8.4.11의 병합된 Filter는 `snapshot_id → 거리 → 위도 → 경도` 순서였다. 테이블 스캔에서는 박스가 거리 계산 횟수를 줄이지 못했다. 박스를 빼도 시간이 같았고, 거리 조건만 빼면 1km에서 10~13ms 줄었다. 외부 점검(8.0.46, 합성 데이터)에서 나온 이 순서는 프로젝트 환경에서 측정으로 확인했다. [파생 테이블 병합](https://dev.mysql.com/doc/refman/8.4/en/derived-table-optimization.html)
+
+`(snapshot_id, latitude, longitude)` B+Tree의 항목은 `snapshot_id`, 위도, 경도 순으로 정렬된다. `snapshot_id` 등호 다음의 위도 범위까지는 연속 구간으로 찾는다. 위도 값이 다른 항목 사이에서 경도는 정렬돼 있지 않으므로, 경도 범위는 B+Tree 탐색 구간을 좁히지 못한다. 실행 계획은 세 열을 모두 `range` 조건으로 표시하지만, 강남역 1km에서 B+Tree를 읽은 항목 수(ICP 시도 4,695)는 위도 띠 4,694행과 같았다. 경도 조건은 Index Condition Pushdown(ICP)으로 스토리지 엔진이 인덱스 항목 단계에서 평가했다. 거리 식도 인덱스 열인 위도·경도만 참조하므로 함께 ICP로 내려갔다. 그래서 거리 계산은 위도 띠의 항목마다 일어나고, 클러스터 인덱스의 행 조회는 원 안의 944행에만 일어났다. [range 최적화](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [ICP](https://dev.mysql.com/doc/refman/8.4/en/index-condition-pushdown-optimization.html)
+
+인덱스 사용은 비용 기반으로 정해진다. 강남역 20km는 위도 띠가 스냅샷의 43%(34,607행)여서 옵티마이저가 테이블 스캔을 유지했다. 주변 가격 조회는 항목의 가격 행 수와 위치 범위의 추정 행 수를 비교해 먼저 읽을 테이블을 정했다.
 
 항목 검색은 SQL에서 공개 병원 수를 집계한다. 반경 기준값은 요청별 반경 후보 전체를 사용해 애플리케이션에서 계산한다. 전국·시도·종별 기준값은 HIRA가 제공한 집계를 스냅샷에 적재해 조회한다. 고정된 항목별 공개 수는 사전 집계 후보지만, 가변 중심·반경은 사전 집계에서 동일한 의미를 유지할 수 있는지 따로 검토해야 한다. [조회 구조](architecture.md#db-조회)
 
 ### 대안과 트레이드오프
 
-| 방안 | 장점 | 비용과 확인 사항 |
-| --- | --- | --- |
-| 현재 Bounding Box 및 거리 SQL 유지 | 스키마 변경 없이 현재 결과의 기준선을 얻을 수 있다. | 반경이 크거나 밀집 지역이면 거리 계산과 후보 정렬 비용이 늘 수 있다. |
-| 위치용 B-tree 복합 인덱스 비교 | `(snapshot_id, latitude, longitude)`와 같은 후보의 범위 접근을 실험할 수 있다. | 두 범위 열과 종별 조건의 실제 필터링 방식, 인덱스 공간·쓰기 비용을 확인한다. |
-| 공간 컬럼과 Spatial Index 후보 실험 | 공간 조건에서 접근 경로를 줄일 가능성이 있다. | SRID 제약, 좌표 변환, 공간 조건 재작성, 기존 데이터 이전이 필요하다. [MySQL Spatial Index](https://dev.mysql.com/doc/refman/8.4/en/spatial-index-optimization.html) |
-| 항목별 공개 병원 수의 스냅샷 사전 집계 | 반복되는 그룹 집계를 조회에서 덜 수 있다. | 게시 때 집계 일치와 실패 처리를 보장해야 한다. 임의 반경 기준값은 정확성 보존 방법을 별도 비교한다. |
+| 방안 | 장점 | 비용과 확인 결과 | 판단 |
+| --- | --- | --- | --- |
+| 현행 유지(위치 인덱스 없음) | 스키마와 적재 비용이 바뀌지 않는다. | 측정한 병원 반경 조회 18개가 모두 159,734행을 읽고 58.7~121ms가 걸렸다. 읽는 행은 보관 스냅샷 수에 비례한다. | 채택하지 않음 |
+| `(snapshot_id, latitude, longitude)` B-tree | 엔티티 `@Index` 하나로 `ddl-auto=update`가 기존 테이블에 만든다. SQL을 바꾸지 않는다. | 위도 띠만큼 항목을 읽는다. 인덱스 7.9MB, DB 적재 단계 +11%. 넓은 반경은 테이블 스캔으로 남는다. | **채택** |
+| 컬럼 순서 `(snapshot_id, longitude, latitude)` | 경도 띠가 좁은 지역에서 읽는 항목이 적다(홍천읍 20km 위도 띠 19,408행, 경도 띠 2,948행). | 시군구 중심점 259곳의 합계에서 경도 띠가 1km 25%, 5km 29%, 20km 44% 많다. 경도 띠가 더 작은 중심점은 약 40%다. [원본](../benchmarks/EXP-003/results/strip_counts_sggu.tsv) | 채택하지 않음 |
+| `snapshot_id`를 뒤에 둔 순서 | 없음 | 위도 범위 안에 보관 중인 다른 스냅샷 항목도 섞여 읽는 항목이 스냅샷 수만큼 는다. `snapshot_id` 단독 조회(게시 검사 COUNT)에도 쓸 수 없다. | 채택하지 않음 |
+| 공간 컬럼과 SPATIAL 인덱스 | R-tree가 위도·경도 두 축을 함께 좁힐 수 있다. | MySQL SPATIAL 인덱스는 `NOT NULL`인 공간 열 하나에만 만들 수 있고, 옵티마이저가 쓰려면 열에 SRID를 지정해야 한다. `snapshot_id`를 앞에 둘 수 없어 보관 스냅샷 전체의 점을 함께 탐색한다. POINT 열 추가·백필, 좌표 없는 8곳 처리, 공간 함수 조건으로 SQL 재작성, 엔티티 매핑이 필요하다. 미측정 | 채택하지 않음. 8만 행 규모에서 B-tree로 강남역 20km를 뺀 병원 반경 조회가 0.28~26.7ms여서 이전 비용을 정당화할 근거가 없다. [Spatial Index](https://dev.mysql.com/doc/refman/8.4/en/creating-spatial-indexes.html) |
+| 거리 조건을 안쪽 WHERE의 박스 뒤로 이동 | 테이블 스캔에서 거리 계산 전에 박스로 거른다. | 인덱스 범위 접근 조합은 같거나 느렸다(홍천읍 20km 10.3 → 12.9ms). 테이블 스캔인 강남역 20km만 8ms 줄었다. | 채택하지 않음. SQL 변경 근거 없음 |
+| 넓은 반경에 인덱스 강제 | 강남역 20km 129 → 101ms(진단 측정) | 비용 기반 선택을 SQL에 고정한다. 반경·지역별 기준을 정해야 하고 측정은 1곳뿐이다. | 미적용, 사용자 결정 대기 |
+| 항목별 공개 병원 수의 스냅샷 사전 집계 | 반복되는 그룹 집계를 조회에서 덜 수 있다. | 게시 때 집계 일치와 실패 처리를 보장해야 한다. 임의 반경 기준값은 정확성 보존 방법을 별도 비교한다. 미측정 | 결정하지 않음 |
 
-**선택 및 근거**는 `7042cfa`와 `3d8dba3`으로 확인한 현재 SQL을 비교 기준으로 두고 개선안의 채택을 보류하는 것이다. `cf020ed`로 병원별 비급여 인덱스의 추가를 확인했다. 실제 적용 여부는 요청별 실행 계획에서 확인한다.
+**선택 및 근거**는 `4c85991`에서 `Hospital`의 `@Table`에 `idx_hospital_snapshot_lat_lng (snapshot_id, latitude, longitude)`를 추가한 것이다. 쿼리 SQL은 그대로 두었다.
 
-**검증 방법과 결과**는 조회 동작과 인덱스 생성 검증에 기존 테스트를 사용한다. 대표 지역·반경·항목 조합의 `EXPLAIN ANALYZE`에서 실제 행 수, 반복 횟수, 조인 순서와 시간을 수집하는 [EXP-003](benchmark-results.md#exp-003-반경-조회와-집계-실행-계획)은 미측정이다.
+- `snapshot_id` 등호로 ACTIVE 스냅샷 하나만, 위도 범위로 위도 띠만 B+Tree에서 읽는다. 경도·거리 조건은 ICP로 인덱스 항목에서 걸러 원 안의 행만 클러스터 인덱스에서 읽는다.
+- 범위 접근으로 바뀐 조합은 모두 빨라졌다. 1km는 강남역 75.6 → 6.39ms, 홍천읍 74.1 → 0.34ms였다.
+- 위도를 앞에 둔 것은 시군구 중심점 합계에서 B+Tree가 읽는 항목이 더 적었기 때문이다.
+- 조건 평가 순서는 가설대로였다. 그러나 인덱스 범위 접근에서는 순서를 바꿔도 이득이 없어 SQL을 유지했다.
+- `@Index`는 기존 비급여 인덱스와 같은 방식으로 `ddl-auto=update`가 만든다. InnoDB 보조 인덱스 추가는 기본으로 테이블을 다시 만들지 않는 in-place 온라인 DDL이다. [Online DDL](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html)
 
-**재검토 조건**은 운영 데이터 규모의 반복 측정에서 검색 지연이 합의한 목표를 넘거나, 특정 조인·거리 계산·집계가 반복적으로 많은 행을 읽는 경우다.
+**트레이드오프**는 [EXP-003 인덱스 생성·크기·적재 비용](benchmark-results.md#인덱스-생성--크기--적재-비용)에 기록한 적재와 디스크 비용이다.
 
-**관련 코드와 테스트**는 [HospitalQueryRepository](../src/main/java/dev/chhun/hospitalcompare/hospital/repository/HospitalQueryRepository.java), [NonpayQueryRepository](../src/main/java/dev/chhun/hospitalcompare/nonpay/repository/NonpayQueryRepository.java), [HospitalQueryApiTest](../src/test/java/dev/chhun/hospitalcompare/hospital/controller/HospitalQueryApiTest.java), [NonpayQueryRepositoryTest](../src/test/java/dev/chhun/hospitalcompare/nonpay/repository/NonpayQueryRepositoryTest.java), [NonpayPriceIndexEvolutionTest](../src/test/java/dev/chhun/hospitalcompare/nonpay/entity/NonpayPriceIndexEvolutionTest.java)에 있다.
+- **디스크** 2개 스냅샷 159,734행에서 7,880,704바이트(481페이지)다. hospital의 `index_length`는 29.1MB에서 37.0MB가 됐다.
+- **생성** 기존 테이블에서 `ddl-auto=update`의 `create index`는 657.6ms였다. 같은 DDL을 다시 만든 5회는 715.9~861.0ms였다.
+- **적재·정리** API를 뺀 DB 단계에서 79,867행 upsert 80문장의 실행 합 중앙값이 2,661.0 → 2,955.6ms(+11%)였다. 정리 `DELETE` 중앙값은 854.5 → 974.2ms였다. 둘 다 변경 전 반복의 범위와 겹친다. API 호출을 포함한 수집 시간 변화는 미측정이다.
+
+**부수 효과**는 `snapshot_id`로 시작하는 기존 hospital 쿼리를 실행 계획으로 확인한 결과다.
+
+- **게시 검사 `COUNT(*) … WHERE snapshot_id = ?`** 유니크 키 전체를 커버링 스캔하던 계획이 새 인덱스의 커버링 조회로 바뀌었다. 16만 행에서 22.5 → 7.89ms, 새 스냅샷 적재 직후 24만 행에서 31.5 → 9.25ms(1회)였다.
+- **스냅샷 정리 `DELETE … WHERE snapshot_id = ?`** 지울 스냅샷이 16만 행 중 절반이거나 24만 행 중 1/3이면 계획은 변경 전과 같은 `type=ALL`이었다. 새 인덱스는 `possible_keys`에만 나왔다. 행이 없는 스냅샷은 `range`였다. 삭제하는 행마다 새 인덱스 항목도 지워야 한다.
+- **상세 수집 대상 `findDetailTargets`** 테이블 스캔에서 새 인덱스 `ref`(79,867행 후 행 조회)로 바뀌었고 33.4 → 85.3ms가 됐다. 상세 수집 1회에 한 번 실행된다. 현행 유지와 `IGNORE INDEX` 힌트 중 결정을 기다린다.
+- **지역 목록 `findRegions`, 미매칭 집계 `countUnmatchedYkiho`** 계획이 바뀌지 않았다.
+
+**검증 방법과 결과**
+
+- [HospitalLocationIndexEvolutionTest](../src/test/java/dev/chhun/hospitalcompare/hospital/entity/HospitalLocationIndexEvolutionTest.java)는 Testcontainers MySQL 8.4에 인덱스 없는 이전 hospital 테이블을 만든다. 그 뒤 `ddl-auto=update`가 인덱스를 만들고 `information_schema.statistics`의 `seq_in_index`가 `snapshot_id`, `latitude`, `longitude` 순서인지 검사한다.
+- [HospitalNearbyPlanTest](../src/test/java/dev/chhun/hospitalcompare/hospital/repository/HospitalNearbyPlanTest.java)는 1km 조회를 실행한 뒤 `performance_schema`에서 전체 스캔 0회·범위 접근 1회를 확인한다. 후보 비율이 큰 5·20km는 비용 기반 선택이 데이터 분포에 따라 달라져 단정하지 않는다. 스냅샷당 50·500·5,000행, ANALYZE 유무를 새 컨테이너로 3회 돌려 1km의 선택이 같음을 확인했다.
+- 성능은 [EXP-003 1차 측정](benchmark-results.md#1차-측정-병원-위치-조건-쿼리와-위치-인덱스)에서 같은 덤프·바인딩·반복으로 비교했다. 측정은 MySQL 8.4.11 컨테이너에서 했다. 로컬 개발 DB는 8.0.44로 문서·테스트 기준과 달라, 개발 DB의 실행 계획은 확인하지 않았다.
+
+**재검토 조건**
+
+- 강남역 20km처럼 후보가 넓은 조회는 테이블 스캔(84.8~129ms)으로 남는다. API 부하 측정에서 넓은 반경이 지연 목표를 넘으면 인덱스 강제나 최대 반경을 다시 논의한다.
+- 원 안의 결과 대비 위도 띠가 큰 조회(홍천읍 20km는 88곳을 찾으려고 19,409항목)가 느린 요청으로 반복 관측되면 컬럼 순서나 공간 인덱스를 다시 비교한다.
+- 병원 행 수나 보관 스냅샷 수가 늘면 인덱스 크기, 적재 비용, 스냅샷 비율에 따른 옵티마이저 선택을 다시 측정한다.
+- MySQL 버전이 바뀌거나 운영 DB가 정해지면 같은 SQL로 실행 계획과 ICP 사용을 확인한다.
+- 상세 수집 대상 조회의 시간이 상세 수집 시간에서 의미 있는 비중이 되면 힌트를 검토한다.
+- 항목 검색의 집계와 API 부하 측정에서 특정 조인·집계가 반복적으로 많은 행을 읽으면 사전 집계를 논의한다.
+
+**관련 코드와 테스트**는 [Hospital](../src/main/java/dev/chhun/hospitalcompare/hospital/entity/Hospital.java), [HospitalQueryRepository](../src/main/java/dev/chhun/hospitalcompare/hospital/repository/HospitalQueryRepository.java), [NonpayQueryRepository](../src/main/java/dev/chhun/hospitalcompare/nonpay/repository/NonpayQueryRepository.java), [HospitalLocationIndexEvolutionTest](../src/test/java/dev/chhun/hospitalcompare/hospital/entity/HospitalLocationIndexEvolutionTest.java), [HospitalNearbyPlanTest](../src/test/java/dev/chhun/hospitalcompare/hospital/repository/HospitalNearbyPlanTest.java), [HospitalQueryApiTest](../src/test/java/dev/chhun/hospitalcompare/hospital/controller/HospitalQueryApiTest.java), [NonpayQueryRepositoryTest](../src/test/java/dev/chhun/hospitalcompare/nonpay/repository/NonpayQueryRepositoryTest.java), [NonpayPriceIndexEvolutionTest](../src/test/java/dev/chhun/hospitalcompare/nonpay/entity/NonpayPriceIndexEvolutionTest.java)에 있다. 측정 자료는 [benchmarks/EXP-003](../benchmarks/EXP-003/README.md)에 있다.

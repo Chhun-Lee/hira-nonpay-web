@@ -83,7 +83,7 @@ flowchart LR
 
 ### DB 조회
 
-- 병원 반경 검색은 ACTIVE 병원 목록과 선택적 종별 조건으로 조회한다. [`HospitalQueryRepository`](../src/main/java/dev/chhun/hospitalcompare/hospital/repository/HospitalQueryRepository.java)는 위·경도 `BoundingBox`로 후보를 줄이고 `ST_Distance_Sphere(POINT(경도, 위도), ...)`로 원 안의 결과를 거리·기관 키 순으로 정렬한다. 검색 반경 입력은 1~20,000m다. 기본 검색은 SQL에서 500곳으로 제한하고, `openNow=true`는 병원급 후보를 판정한 뒤 500곳으로 자른다.
+- 병원 반경 검색은 ACTIVE 병원 목록과 선택적 종별 조건으로 조회한다. [`HospitalQueryRepository`](../src/main/java/dev/chhun/hospitalcompare/hospital/repository/HospitalQueryRepository.java)는 위·경도 `BoundingBox`로 후보를 줄이고 `ST_Distance_Sphere(POINT(경도, 위도), ...)`로 원 안의 결과를 거리·기관 키 순으로 정렬한다. 검색 반경 입력은 1~20,000m다. 기본 검색은 SQL에서 500곳으로 제한하고, `openNow=true`는 병원급 후보를 판정한 뒤 500곳으로 자른다. hospital의 `idx_hospital_snapshot_lat_lng (snapshot_id, latitude, longitude)`는 ACTIVE 스냅샷의 위도 범위까지 B+Tree 탐색을 좁히고, 경도와 거리 조건은 인덱스 항목에서 ICP로 거른다. 후보가 스냅샷의 큰 비율을 차지하는 넓은 반경은 옵티마이저가 테이블 스캔을 고를 수 있다. [ADR-003](technical-decisions.md#adr-003-위치-검색과-집계의-성능-개선-조건)
 - [`NonpayQueryRepository`](../src/main/java/dev/chhun/hospitalcompare/nonpay/repository/NonpayQueryRepository.java)는 비급여 ACTIVE의 해당 항목 가격을 병원 목록 ACTIVE의 기관과 `ykiho`로 조인하고 같은 반경 조건을 사용한다. `NonpayQueryService`는 반경 전체로 통계를 계산하고 조회 목록을 가격순 또는 거리순으로 최대 500곳까지 반환한다. `openNow` 필터를 켜도 반경 기준값은 필터 전 전체에서 계산한다. 전국·시도·종별 기준값은 HIRA 통계 스냅샷에서 읽는다. 항목 검색의 공개 병원 수는 SQL에서 집계한다.
 - [`HospitalDetailService`](../src/main/java/dev/chhun/hospitalcompare/detail/service/HospitalDetailService.java)는 한 읽기 트랜잭션에서 세 출처의 ACTIVE를 조회해 기본 정보, 상세, 비급여를 조합한다. [`DetailQueryRepository.findDetails`](../src/main/java/dev/chhun/hospitalcompare/detail/repository/DetailQueryRepository.java)는 다건 진료 상태 판정에 필요한 기관을 중복 제거한 뒤 `IN` 목록을 1,000개씩 나눠 읽는다. `OpenStatusService`는 한국 시각과 설정에 등록된 공휴일, 저장된 진료시간을 사용하며 정보가 없으면 `UNKNOWN`으로 판정한다.
 
@@ -93,7 +93,7 @@ flowchart LR
 - 새 수집은 새 스냅샷에서 전체 흐름을 시작한다. API 원본이 페이지 요청 사이에 바뀌면 건수가 어긋날 수 있고, 비율 기반 검사는 개별 행의 완전성을 증명하지 않는다.
 - `FailFastTasks`는 한 단계의 작업을 한꺼번에 만들고 무제한 큐에 제출한다. 대기 작업 수를 제한하는 제출 정책은 아직 검토 사항이다.
 - 진료 상태와 가격은 저장된 데이터 기준이다. 상세 수집 범위는 병원급이며 공휴일 목록은 설정으로 관리한다.
-- 병원 좌표는 숫자 열을 사용하며 전용 위치 복합 인덱스나 공간 인덱스는 엔티티에 정의돼 있지 않다. 실제 DB 인덱스와 실행 계획은 측정 환경에서 따로 확인한다.
+- 병원 좌표는 숫자 열을 사용한다. 위치 조회에는 B-tree 복합 인덱스 `(snapshot_id, latitude, longitude)`를 쓰고 공간 인덱스는 쓰지 않는다. 인덱스가 읽는 항목 수는 원의 넓이가 아니라 위도 띠의 병원 수에 비례한다. 실행 계획은 MySQL 8.4.11에서 확인했고 로컬 개발 DB(8.0.44)에서는 확인하지 않았다. [EXP-003](benchmark-results.md#1차-측정-병원-위치-조건-쿼리와-위치-인덱스)
 
 ## 향후 검토 (To-Be)
 
@@ -103,4 +103,4 @@ flowchart LR
 | --- | --- |
 | 고정 풀의 제출량 제한과 집계 단순화 | 단계별 최대 대기 작업·Heap·GC와 실패 감지 후 종료 시간을 측정하고, 공유 상태 변경 비용과 비교한다. |
 | 트랜잭션 경계 및 재시작 정책 | 부분 커밋과 정리를 DB 테스트로 확인한다. 중복 실행이나 중간 재시작 요구가 생기면 게시 제어와 재시작 체크포인트를 논의한다. |
-| 위치 인덱스 및 집계 비용 | 현재 실행 계획으로 조인·거리 범위·정렬·집계 비용을 파악한다. 해당 비용이 확인된 쿼리를 대상으로 인덱스나 사전 집계 후보를 비교한다. |
+| 위치 인덱스 및 집계 비용 | 위치 인덱스는 채택했다. 넓은 반경의 테이블 스캔, 위도 띠가 큰 지역의 인덱스 항목 수, 상세 수집 대상 조회의 계획 변화를 API 부하 측정과 함께 본다. 항목 검색의 집계 비용을 측정한 뒤 사전 집계 후보를 비교한다. |
