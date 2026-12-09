@@ -31,7 +31,7 @@
 
 전국 병원 목록을 순차 호출하면 페이지마다 네트워크 응답을 기다리게 됩니다. 수집 작업을 페이지 단위로 나누고, 동시 실행 수와 호출 간격을 각각 제어했습니다.
 
-- **호출량 제어** — 서비스별 `Semaphore`로 동시 요청을 최대 4개로 제한합니다. `RateLimiter`는 병원 목록·비급여 초당 5회, 상세정보 초당 10회에 해당하는 간격으로 호출을 예약합니다. 재시도도 같은 관문을 다시 통과합니다.
+- **호출량 제어** — 서비스별 동시 요청 수(4)만큼의 고정 스레드 풀에서 작업마다 호출을 하나씩 보내 동시 요청을 최대 4개로 제한합니다. 서비스별 호출 관문의 `RateLimiter`는 병원 목록·비급여 초당 5회, 상세정보 초당 10회에 해당하는 간격으로 호출을 예약합니다. 재시도도 같은 관문을 다시 통과합니다. 관문의 `Semaphore`는 풀과 같은 상한을 중복으로 걸고 있어 제거했습니다. [ADR-004](docs/technical-decisions.md#adr-004-외부-api-동시-요청-상한을-수집기-고정-풀-크기로-보장)
 - **스레드별 책임과 공유 상태** — 메인 스레드는 작업 제출과 게시 판단을 맡고, 워커는 요청·검증·적재를 수행합니다. 여러 워커가 갱신하는 건수는 `AtomicInteger`, 항목별 수집 정보는 `ConcurrentHashMap`으로 관리합니다. 정상 경로에서는 메인 스레드가 모든 `Future.get()`을 마친 뒤 최종 집계를 확인합니다. [Java Future의 메모리 가시성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html)
 - **실패 감지와 종료** — 제출 순서대로 결과를 기다리면 느린 페이지가 다른 작업의 실패 확인을 늦출 수 있어 `ExecutorCompletionService`로 완료된 작업부터 확인합니다. 실패 시 남은 작업에 취소를 요청하고, 워커가 실제로 종료된 뒤 실패 상태를 기록합니다. [지연 응답과 일일 한도 오류 재현 테스트](src/test/java/dev/chhun/hospitalcompare/collector/service/HospitalCollectorCancellationTest.java)
 

@@ -45,7 +45,7 @@ flowchart LR
 ### 오케스트레이션 스레드와 워커
 
 - Runner가 실행되는 오케스트레이션 스레드는 수집 범위와 단계별 작업을 정하고, 병원 첫 페이지나 비급여 코드·통계처럼 순차 처리할 작업을 실행한다. 병렬 단계가 반환하면 건수를 대조하고 게시 상태를 결정한 뒤 정리와 최종 로그를 처리한다.
-- [`FailFastTasks.runAll`](../src/main/java/dev/chhun/hospitalcompare/collector/service/FailFastTasks.java)은 병렬 단계마다 서비스의 `maxConcurrency` 크기로 고정 플랫폼 스레드 풀을 만든다. 워커는 할당된 API 호출, 행 검증, DB 적재와 집계를 수행한다. API 호출과 DB 적재, 대기와 재시도 모두 해당 워커의 작업 시간에 포함된다.
+- [`FailFastTasks.runAll`](../src/main/java/dev/chhun/hospitalcompare/collector/service/FailFastTasks.java)은 병렬 단계마다 서비스의 `maxConcurrency` 크기로 고정 플랫폼 스레드 풀을 만든다. 이 풀 크기가 서비스별 API 동시 요청 상한이다. 작업 하나는 API를 동기로 하나씩 호출하고, 오케스트레이션 스레드는 병렬 단계 밖에서만 호출한다. 워커는 할당된 API 호출, 행 검증, DB 적재와 집계를 수행한다. API 호출과 DB 적재, 대기와 재시도 모두 해당 워커의 작업 시간에 포함된다.
 - 오케스트레이션 스레드는 `ExecutorCompletionService`로 먼저 끝난 작업부터 결과를 확인한다. 실패나 인터럽트가 발생하면 `Future.cancel(true)`를 호출하고 풀의 종료를 기다린 뒤 수집 결과를 처리한다. 중단 요청에 즉시 반응하지 않는 I/O가 있으면 종료가 늦어질 수 있다. [Java 21 ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 ### 외부 API 호출 제한과 재시도
@@ -58,7 +58,7 @@ flowchart LR
 | `hira.nonpay` | 4 | 5 | 120초 |
 | `hira.detail` | 4 | 10 | 10초 |
 
-[`HiraCallGate`](../src/main/java/dev/chhun/hospitalcompare/hira/client/HiraCallGate.java)는 각 시도에서 `Semaphore`를 획득한 뒤 [`RateLimiter`](../src/main/java/dev/chhun/hospitalcompare/global/util/RateLimiter.java)의 다음 허가 시각을 기다린다. `RateLimiter`는 `1/rate` 간격으로 슬롯을 예약하고 잠금 밖에서 대기한다. `Semaphore`는 허가 시각 대기와 호출·파싱을 포함한 시도 구간을 감싼다. 워커는 재시도 백오프 동안 유지되며 각 재시도는 관문에 다시 진입한다. 이 한도는 단일 프로세스의 서비스 관문에 적용되며 프로젝트 운영 상한은 동시 4개다. [설정](../src/main/resources/application-collector.yml)
+[`HiraCallGate`](../src/main/java/dev/chhun/hospitalcompare/hira/client/HiraCallGate.java)는 각 시도에서 [`RateLimiter`](../src/main/java/dev/chhun/hospitalcompare/global/util/RateLimiter.java)의 다음 허가 시각을 기다린 뒤 호출·파싱한다. `RateLimiter`는 `1/rate` 간격으로 슬롯을 예약하고 잠금 밖에서 대기한다. 워커는 재시도 백오프 동안 유지되며 각 재시도는 관문에 다시 진입한다. 동시 요청 수는 관문이 아니라 위의 고정 풀 크기가 제한한다. 이 한도는 단일 프로세스에서 수집기 하나가 실행될 때 적용되며 프로젝트 운영 상한은 동시 4개다. [ADR-004](technical-decisions.md#adr-004-외부-api-동시-요청-상한을-수집기-고정-풀-크기로-보장) · [설정](../src/main/resources/application-collector.yml)
 
 연결 제한 기본값은 3초다. 연결·읽기 I/O 실패, 일반 HTTP 5xx, 게이트웨이 `04`·`05`·`23`은 최초 호출 이후 최대 3회 더 시도하며 기본 백오프는 500ms부터 증가해 최대 5초, 지터가 적용된다. 게이트웨이 오류는 HTTP 200이어도 XML 루트에서 식별한다. 일 한도(`22`), 미등록 키(`30`), API 결과 코드 오류(`resultCode != 00`) 등은 즉시 예외로 반환한다. [오류 처리 이력과 테스트](troubleshooting.md)
 
@@ -92,6 +92,7 @@ flowchart LR
 - 수집기 한 번에 하나를 전제로 한다. 애플리케이션 간 공용 호출 관문과 출처별 ACTIVE 단일성을 강제하는 DB 제약은 현 코드에서 확인되지 않았다. 출처별 독립 게시로 인해 기준일이 다를 수 있다.
 - 새 수집은 새 스냅샷에서 전체 흐름을 시작한다. API 원본이 페이지 요청 사이에 바뀌면 건수가 어긋날 수 있고, 비율 기반 검사는 개별 행의 완전성을 증명하지 않는다.
 - `FailFastTasks`는 한 단계의 작업을 한꺼번에 만들고 무제한 큐에 제출한다. 대기 작업 수를 제한하는 제출 정책은 아직 검토 사항이다.
+- API 동시 요청 상한은 호출 규약에 의존한다. 작업당 동기 호출 하나, 병렬 단계 밖에서의 순차 호출이 깨지거나 풀 크기를 API 동시 수와 다르게 두면 관문의 동시 실행 제한을 다시 검토한다. [ADR-004](technical-decisions.md#adr-004-외부-api-동시-요청-상한을-수집기-고정-풀-크기로-보장)
 - 진료 상태와 가격은 저장된 데이터 기준이다. 상세 수집 범위는 병원급이며 공휴일 목록은 설정으로 관리한다.
 - 병원 좌표는 숫자 열을 사용한다. 위치 조회에는 B-tree 복합 인덱스 `(snapshot_id, latitude, longitude)`를 쓰고 공간 인덱스는 쓰지 않는다. 인덱스가 읽는 항목 수는 원의 넓이가 아니라 위도 띠의 병원 수에 비례한다. 실행 계획은 MySQL 8.4.11에서 확인했고 로컬 개발 DB(8.0.44)에서는 확인하지 않았다. [EXP-003](benchmark-results.md#1차-측정-병원-위치-조건-쿼리와-위치-인덱스)
 

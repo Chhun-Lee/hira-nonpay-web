@@ -4,7 +4,7 @@
 
 ## ADR-001 고정 스레드 풀을 사용한 외부 API 병렬 수집
 
-- **작성일 · 수정일** 2026-12-06 · 2026-12-06
+- **작성일 · 수정일** 2026-12-06 · 2026-12-09
 - **상태** Accepted
 - **문제와 배경** 약 8만 건의 병원 목록을 여러 페이지로 수집해야 한다. 2026-10-03 실측 이력에는 페이지 크기에 따른 호출 횟수 차이와 짧은 읽기 제한에서 재시도가 잦았던 상황이 기록돼 있다. [과거 수집 기록](benchmark-results.md#exp-000-전국-병원-목록-수집-탐색-기록)
 - **요구사항 및 제약** 외부 API 동시 요청은 최대 4개다. 서비스별 초당 호출 간격도 지키고, 재시도 후에도 한 작업이 실패하면 남은 작업을 중단해 이전 ACTIVE를 유지한다. 고정 스레드 풀이 확정된 프로젝트 조건이다.
@@ -12,7 +12,7 @@
 ### 원인과 내부 동작
 
 - 외부 API 호출, 재시도 대기, 검증, DB 저장을 워커 한 개가 순서대로 수행한다. 오케스트레이션 스레드는 페이지·기관 작업을 만들고 완료 순서로 `Future.get()`을 호출해 뒤에 제출된 작업의 실패도 감지한다. 실패 시 보관한 Future를 취소하고 풀 종료까지 기다린다. 인터럽트 응답성에 따라 실제 종료 시간이 달라질 수 있다. [Java 21 CompletionService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletionService.html)
-- `Semaphore`는 동시 시도 수, `RateLimiter`는 시도 사이의 예약 간격을 제어한다. 풀 크기는 DB 저장과 백오프를 포함한 작업 전체에 적용된다. 워커가 DB를 저장하는 동안 API 관문에는 빈 자리가 생길 수 있다.
+- 풀 크기는 API 동시 요청 수의 상한이면서 DB 저장과 백오프를 포함한 작업 전체에 적용된다. `RateLimiter`는 시도 사이의 예약 간격을 제어한다. 워커가 DB를 저장하는 동안에는 API 동시 요청이 상한보다 적어질 수 있다. 관문의 `Semaphore`는 풀과 같은 상한을 중복으로 걸고 있어 제거했다. [ADR-004](#adr-004-외부-api-동시-요청-상한을-수집기-고정-풀-크기로-보장)
 - Java Memory Model의 Happens-Before 관계에서 작업 제출 전 쓰기는 워커 시작 후에, 완료한 워커의 쓰기는 대응하는 `Future.get()` 이후에 보인다. 이 가시성 관계와 별개로 여러 워커가 동시에 쓰는 카운터에는 원자적 갱신이 필요하다. 코드에서 `AtomicInteger`는 행 수와 같이 원자적 증가가 필요한 값, `LongAdder`는 호출·시간 합계에 쓰인다. 진행 중 읽는 `LongAdder.sum()`은 동시 갱신 전체를 포함하는 원자적 스냅샷으로 사용할 수 없다. `ConcurrentHashMap`과 키 집합은 항목별 수신 수·가격 존재 여부·진료과목 수신 기관에 사용하며, 여러 자료구조에 걸친 갱신은 개별 연산이다. 오케스트레이션에서만 사용하는 `HashSet`과 작업 내부의 파싱 결과는 각 실행 스레드에 한정된다. [Java 21 ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [LongAdder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html)
 - `Executors.newFixedThreadPool`은 공유 무제한 작업 큐를 쓴다. 구현은 작업 목록, 제출용 큐, Future를 함께 보관한다. 작업 수가 커지면 대기 작업과 객체가 늘 수 있다. Bounded Queue를 쓰는 방안에는 용량에 도달했을 때 생산자가 대기하거나 제출량을 제한하는 Backpressure 정책이 함께 필요하다. [Java 21 Executors](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html)
 
@@ -25,13 +25,13 @@
 | 작업별 결과를 돌려주고 오케스트레이션에서 집계하는 Thread Confinement | 공유 카운터와 맵을 줄이고 집계 책임을 명확히 할 수 있다. | 부분 실패 시 지표 처리와 진행 로그 방식이 달라지며 결과 객체 보유량이 늘 수 있다. |
 | API와 DB 저장 실행 단계 분리 | API 대기와 DB 점유를 독립적으로 관찰·제어할 수 있다. | 전송 버퍼, Backpressure, 실패 전파 및 DB 커넥션 상한 관리가 필요하다. |
 
-**최종 선택과 근거**는 프로젝트 제약과 커밋 `d2e74dd`에 따라 고정 플랫폼 스레드 풀을 유지하는 것이다. 설정상 풀 크기와 관문 동시 수는 4이며, 동일 워커 안에서 HTTP를 마친 다음 저장 트랜잭션을 시작한다. 기존 변경 이력은 제한된 동시성에서 단순한 풀과 소수의 재시도에서 발생하는 워커 대기를 감수한 근거를 남겼다. 집계 구조와 제출 방식의 성능 비교 자료는 확인되지 않았다. [트랜잭션 경계](architecture.md#트랜잭션과-jdbc-batch)
+**최종 선택과 근거**는 프로젝트 제약과 커밋 `d2e74dd`에 따라 고정 플랫폼 스레드 풀을 유지하는 것이다. 설정상 풀 크기는 4이고 이 크기가 서비스별 API 동시 요청 상한이다. 동일 워커 안에서 HTTP를 마친 다음 저장 트랜잭션을 시작한다. 기존 변경 이력은 제한된 동시성에서 단순한 풀과 소수의 재시도에서 발생하는 워커 대기를 감수한 근거를 남겼다. 집계 구조와 제출 방식의 성능 비교 자료는 확인되지 않았다. [트랜잭션 경계](architecture.md#트랜잭션과-jdbc-batch)
 
-**검증 방법과 결과**는 `FailFastTasksTest`의 풀 상한, `HiraCallGateTest`의 동시 호출 상한과 재시도, `HospitalCollectorCancellationTest`의 강제 실패와 요청 취소 시나리오를 기준으로 한다. 워커 종료 지연과 큐·Heap의 현재 측정은 [EXP-001](benchmark-results.md#exp-001-고정-풀-수집의-기준선과-실패-종료)에서 진행할 계획이다.
+**검증 방법과 결과**는 `FailFastTasksTest`의 풀 상한, `CollectorConcurrencyTest`의 수집기별 API 동시 요청 상한, `HiraCallGateTest`의 재시도, `HospitalCollectorCancellationTest`의 강제 실패와 요청 취소 시나리오를 기준으로 한다. 워커 종료 지연과 큐·Heap의 현재 측정은 [EXP-001](benchmark-results.md#exp-001-고정-풀-수집의-기준선과-실패-종료)에서 진행할 계획이다.
 
-**재검토 조건**은 최대 대기 작업 또는 Heap·GC의 증가, 실패 감지와 종료 사이의 긴 지연, API·DB 단계의 병목이 반복 관측되는 경우다. 비교 중에도 동시 요청 상한을 유지한다.
+**재검토 조건**은 최대 대기 작업 또는 Heap·GC의 증가, 실패 감지와 종료 사이의 긴 지연, API·DB 단계의 병목이 반복 관측되는 경우다. 비교 중에도 동시 요청 상한을 유지한다. 풀 크기를 API 동시 요청 수와 다르게 두는 방안(API·DB 단계 분리 포함)은 [ADR-004](#adr-004-외부-api-동시-요청-상한을-수집기-고정-풀-크기로-보장)를 함께 재검토한다.
 
-**관련 코드와 테스트**는 [FailFastTasks](../src/main/java/dev/chhun/hospitalcompare/collector/service/FailFastTasks.java), [HiraCallGate](../src/main/java/dev/chhun/hospitalcompare/hira/client/HiraCallGate.java), [FailFastTasksTest](../src/test/java/dev/chhun/hospitalcompare/collector/service/FailFastTasksTest.java), [HiraCallGateTest](../src/test/java/dev/chhun/hospitalcompare/hira/client/HiraCallGateTest.java), [HospitalCollectorCancellationTest](../src/test/java/dev/chhun/hospitalcompare/collector/service/HospitalCollectorCancellationTest.java)에 있다.
+**관련 코드와 테스트**는 [FailFastTasks](../src/main/java/dev/chhun/hospitalcompare/collector/service/FailFastTasks.java), [HiraCallGate](../src/main/java/dev/chhun/hospitalcompare/hira/client/HiraCallGate.java), [FailFastTasksTest](../src/test/java/dev/chhun/hospitalcompare/collector/service/FailFastTasksTest.java), [CollectorConcurrencyTest](../src/test/java/dev/chhun/hospitalcompare/collector/service/CollectorConcurrencyTest.java), [HiraCallGateTest](../src/test/java/dev/chhun/hospitalcompare/hira/client/HiraCallGateTest.java), [HospitalCollectorCancellationTest](../src/test/java/dev/chhun/hospitalcompare/collector/service/HospitalCollectorCancellationTest.java)에 있다.
 
 ## ADR-002 JDBC Batch Upsert와 스냅샷 게시
 
@@ -141,3 +141,49 @@
 - 항목 검색의 집계와 API 부하 측정에서 특정 조인·집계가 반복적으로 많은 행을 읽으면 사전 집계를 논의한다.
 
 **관련 코드와 테스트**는 [Hospital](../src/main/java/dev/chhun/hospitalcompare/hospital/entity/Hospital.java), [HospitalQueryRepository](../src/main/java/dev/chhun/hospitalcompare/hospital/repository/HospitalQueryRepository.java), [NonpayQueryRepository](../src/main/java/dev/chhun/hospitalcompare/nonpay/repository/NonpayQueryRepository.java), [HospitalLocationIndexEvolutionTest](../src/test/java/dev/chhun/hospitalcompare/hospital/entity/HospitalLocationIndexEvolutionTest.java), [HospitalNearbyPlanTest](../src/test/java/dev/chhun/hospitalcompare/hospital/repository/HospitalNearbyPlanTest.java), [HospitalQueryApiTest](../src/test/java/dev/chhun/hospitalcompare/hospital/controller/HospitalQueryApiTest.java), [NonpayQueryRepositoryTest](../src/test/java/dev/chhun/hospitalcompare/nonpay/repository/NonpayQueryRepositoryTest.java), [NonpayPriceIndexEvolutionTest](../src/test/java/dev/chhun/hospitalcompare/nonpay/entity/NonpayPriceIndexEvolutionTest.java)에 있다. 측정 자료는 [benchmarks/EXP-003](../benchmarks/EXP-003/README.md)에 있다.
+
+## ADR-004 외부 API 동시 요청 상한을 수집기 고정 풀 크기로 보장
+
+- **작성일 · 수정일** 2026-12-09 · 2026-12-09
+- **상태** Accepted
+- **문제와 배경** 서비스별 `HiraCallGate`의 `Semaphore`와 수집기의 고정 풀이 같은 설정값 `hira.*.max-concurrency`로 동시 요청을 각각 제한했다. 세마포어는 `909cfc8`에서 작업마다 가상 스레드를 만들던 시기에 유일한 상한으로 들어왔고, `d2e74dd`에서 풀 크기가 `max-concurrency`인 고정 풀로 바뀐 뒤에도 남았다. 문서는 세마포어를 상한 장치로 설명했지만 현재 구조에서 허가 대기가 생기는 경로는 코드에서 확인되지 않았다. 관찰된 장애는 없다. 상한을 보장하는 위치가 두 곳으로 나뉘어 설명과 실제 동작이 어긋난 것이 문제다.
+- **요구사항 및 제약** 외부 API 동시 요청은 최대 4개다. 고정 스레드 풀([ADR-001](#adr-001-고정-스레드-풀을-사용한-외부-api-병렬-수집))과 서비스별 초당 호출 간격, 재시도 정책은 그대로 둔다.
+
+### 원인과 내부 동작
+
+커밋 `ca00775`의 코드에서 확인한 사실이다.
+
+- 풀 크기와 허가 수가 같은 값이다. 세 수집기는 `FailFastTasks.runAll(tasks, maxConcurrency())`로 풀을 만들고, 관문도 같은 `maxConcurrency()`로 세마포어를 만들었다.
+- 작업은 호출을 동기로 하나씩 보낸다. `RestClient`와 JDK HTTP Client의 블로킹 호출이고 작업은 호출 다음 저장 순서다. 상세정보의 후속 페이지도 같은 작업 안에서 순차로 부른다. 스레드 하나가 허가 둘을 동시에 쥐는 경로가 없다.
+- 오케스트레이션 스레드는 병렬 단계 밖에서만 호출한다. 병원 첫 페이지와 비급여 항목 코드·통계는 응답 수신과 저장까지 마친 뒤 작업을 제출하고, 병렬 단계 동안에는 `CompletionService.take()`에서 기다린다. `runAll`은 `ExecutorService.close()`로 모든 작업이 끝난 뒤 반환하므로 비급여 1차·2차 단계도 겹치지 않는다.
+- 한 프로세스는 수집기 하나만 실행하고(`CollectorRunner`), 관문은 서비스별 클라이언트마다 하나다.
+
+따라서 동시 시도 수는 풀 스레드 수 이하이고 이는 허가 수와 같아, `Semaphore.acquire()`는 경합 없이 통과했다. 시도마다 허가를 반납해 백오프 동안 다른 작업이 자리를 쓰게 한 설계도, 풀 크기가 허가 수와 같아 반납된 자리를 쓸 스레드가 없었다. [Java 21 Semaphore](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html)
+
+세마포어는 원래부터 막지 못하던 위험도 있다. `--hira.nonpay.max-concurrency=8` 같은 설정 재정의는 풀과 허가를 함께 바꾸고, `Semaphore`는 JVM 안에서만 동작해 수집기 중복 실행을 막지 못한다. 두 위험의 노출은 이번 변경 전후가 같다.
+
+### 대안과 트레이드오프
+
+| 방안 | 장점 | 비용과 확인 사항 |
+| --- | --- | --- |
+| 세마포어와 풀 함께 유지 | 코드 변경이 없다. 풀 크기를 분리하는 변경이 생겨도 상한이 남는다. | 현재 구조에서 대기를 만들지 않는 장치를 상한으로 설명하게 된다. 같은 설정값을 쓰므로 설정 재정의와 중복 실행은 막지 못한다. |
+| 세마포어 유지, 문서만 정정 | 변경 범위가 문서로 한정된다. | 관문 코드와 테스트가 계속 동시 상한을 다뤄 두 위치에 책임이 남는다. |
+| 세마포어 제거, 상한을 수집기 단위 테스트로 고정 | 상한을 보장하는 위치가 풀 하나로 정리된다. 관문은 호출 간격과 재시도만 맡는다. | 상한이 "작업당 동기 호출 하나, 병렬 단계 밖 순차 호출"이라는 호출 규약에 의존한다. 규약이 깨지면 테스트로만 드러난다. |
+
+**최종 선택과 근거**는 세마포어를 제거하고 상한을 수집기 고정 풀 크기로 보장하는 것이다. 수집기 하나와 서비스별 동시 4라는 현재 요구에서 세마포어는 대기를 만들지 않았고, 보장 위치를 하나로 줄이는 쪽이 유지보수와 설명에 맞다. 경합 없는 `acquire`의 비용은 무시할 수준이라 성능은 판단 근거가 아니다.
+
+**검증 방법과 결과**는 다음과 같다. 테스트 증거이며 운영 수집의 관측은 아니다.
+
+- [`CollectorConcurrencyTest`](../src/test/java/dev/chhun/hospitalcompare/collector/service/CollectorConcurrencyTest.java)가 세 수집기를 서비스 `max-concurrency=2`로 실행한다. WireMock 응답 변환기가 요청 처리 스레드에서 응답을 100ms 붙잡아 서버 쪽 동시 처리 수의 최댓값을 센다. 최댓값이 2와 같은지 확인해 상한을 넘지 않는 것과 병렬이 실제로 상한에 닿는 것을 함께 본다.
+- 같은 테스트가 세마포어가 있는 코드(`d76c051`)와 제거한 코드(`538780a`)에서 모두 통과했다. 제거한 코드에서 병원 목록 풀 크기를 `max-concurrency + 2`로 바꾸면 기대 2, 실제 4로 실패해 테스트가 상한 위반을 잡는 것도 확인했다.
+- 제거 후 `./gradlew test` 전체 358건이 통과했다(Windows 11, Docker Desktop의 Testcontainers MySQL 8.4).
+
+**재검토 조건**은 다음 변경이 생길 때다. 이때는 관문에 동시 실행 제한을 다시 두거나 같은 효과의 장치를 함께 설계한다.
+
+- 풀 크기를 API 동시 요청 수와 다르게 둘 때. DB 저장 동안 비는 API 자리를 채우려고 풀을 키우거나, ADR-001의 API·DB 단계 분리를 도입하는 경우다.
+- 작업 안에서 호출을 병렬로 보내거나, 병렬 단계 중에 오케스트레이션 스레드가 호출할 때
+- 한 프로세스에서 여러 수집기를 동시에 실행할 때
+
+설정 재정의와 수집기 중복 실행에서 상한을 강제하는 방법은 이 결정과 별개로 논의한다.
+
+**관련 코드와 테스트**는 [HiraCallGate](../src/main/java/dev/chhun/hospitalcompare/hira/client/HiraCallGate.java), [FailFastTasks](../src/main/java/dev/chhun/hospitalcompare/collector/service/FailFastTasks.java), [CollectorConcurrencyTest](../src/test/java/dev/chhun/hospitalcompare/collector/service/CollectorConcurrencyTest.java), [HiraCallGateTest](../src/test/java/dev/chhun/hospitalcompare/hira/client/HiraCallGateTest.java)에 있다.
