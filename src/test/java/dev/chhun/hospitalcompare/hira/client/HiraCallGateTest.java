@@ -8,11 +8,7 @@ import dev.chhun.hospitalcompare.hira.config.HiraProperties;
 import dev.chhun.hospitalcompare.hira.exception.HiraException;
 import dev.chhun.hospitalcompare.hira.exception.HiraGatewayException;
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,7 +21,7 @@ class HiraCallGateTest {
 	private static final HiraProperties.Retry FAST_RETRY =
 			new HiraProperties.Retry(3, Duration.ofMillis(5), Duration.ofMillis(20));
 
-	private final HiraCallGate gate = new HiraCallGate(2, RateLimiter.perSecond(1000), FAST_RETRY);
+	private final HiraCallGate gate = new HiraCallGate(RateLimiter.perSecond(1000), FAST_RETRY);
 
 	@Test
 	void 재시도할_수_있는_오류는_다시_보내_성공한다() {
@@ -83,32 +79,9 @@ class HiraCallGateTest {
 	}
 
 	@Test
-	void 동시에_보내는_요청은_최대_동시_실행_수를_넘지_않는다() throws Exception {
-		AtomicInteger inFlight = new AtomicInteger();
-		AtomicInteger maxInFlight = new AtomicInteger();
-		List<Future<String>> futures = new ArrayList<>();
-
-		try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
-			for (int i = 0; i < 10; i++) {
-				futures.add(executor.submit(() -> gate.call(() -> {
-					maxInFlight.accumulateAndGet(inFlight.incrementAndGet(), Math::max);
-					sleep(50);
-					inFlight.decrementAndGet();
-					return "ok";
-				})));
-			}
-			for (Future<String> future : futures) {
-				future.get();
-			}
-		}
-
-		assertThat(maxInFlight.get()).isEqualTo(2);
-	}
-
-	@Test
 	void 호출_시간은_재시도_백오프를_빼고_실제_호출_구간만_잰다() {
 		// 백오프는 지터를 빼도 300ms 이상이라, 호출 2번(각 50ms)의 합과 뚜렷이 갈린다.
-		HiraCallGate slowBackoff = new HiraCallGate(2, RateLimiter.perSecond(1000),
+		HiraCallGate slowBackoff = new HiraCallGate(RateLimiter.perSecond(1000),
 				new HiraProperties.Retry(3, Duration.ofMillis(600), Duration.ofSeconds(5)));
 		AtomicInteger attempts = new AtomicInteger();
 
@@ -125,25 +98,20 @@ class HiraCallGateTest {
 	}
 
 	@Test
-	void 호출_시간은_동시_실행_수_대기를_뺀다() throws Exception {
-		HiraCallGate single = new HiraCallGate(1, RateLimiter.perSecond(1000), FAST_RETRY);
-		List<Future<String>> futures = new ArrayList<>();
+	void 호출_시간은_초당_제한_대기를_뺀다() {
+		// 초당 2회면 허가 간격이 500ms라, 두 번째 호출은 첫 호출(50ms)이 끝나고도 약 450ms를 기다린다.
+		// 그 대기가 들어가면 550ms에 가까워진다.
+		HiraCallGate slowRate = new HiraCallGate(RateLimiter.perSecond(2), FAST_RETRY);
 
-		try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
-			for (int i = 0; i < 2; i++) {
-				futures.add(executor.submit(() -> single.call(() -> {
-					sleep(200);
-					return "ok";
-				})));
-			}
-			for (Future<String> future : futures) {
-				future.get();
-			}
+		for (int i = 0; i < 2; i++) {
+			slowRate.call(() -> {
+				sleep(50);
+				return "ok";
+			});
 		}
 
-		// 두 번째 호출은 첫 번째가 끝나기를 200ms 기다린다. 그 대기가 들어가면 600ms에 가까워진다.
-		Duration callTime = Duration.ofNanos(single.stats().callNanos());
-		assertThat(callTime).isGreaterThanOrEqualTo(Duration.ofMillis(400)).isLessThan(Duration.ofMillis(500));
+		Duration callTime = Duration.ofNanos(slowRate.stats().callNanos());
+		assertThat(callTime).isGreaterThanOrEqualTo(Duration.ofMillis(100)).isLessThan(Duration.ofMillis(300));
 	}
 
 	@Test

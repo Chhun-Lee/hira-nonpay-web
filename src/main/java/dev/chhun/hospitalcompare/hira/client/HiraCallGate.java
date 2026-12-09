@@ -4,7 +4,6 @@ import dev.chhun.hospitalcompare.global.util.RateLimiter;
 import dev.chhun.hospitalcompare.hira.config.HiraProperties;
 import dev.chhun.hospitalcompare.hira.exception.HiraException;
 import dev.chhun.hospitalcompare.hira.exception.HiraGatewayException;
-import java.util.concurrent.Semaphore;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.LongAdder;
 import java.util.function.Supplier;
@@ -18,15 +17,18 @@ import org.springframework.core.retry.RetryTemplate;
 import org.springframework.core.retry.Retryable;
 
 /**
- * 심평원 서비스 하나로 가는 모든 호출의 관문. 동시 실행 수와 초당 호출 수를 제한하고,
+ * 심평원 서비스 하나로 가는 모든 호출의 관문. 초당 호출 수를 제한하고,
  * 재시도할 수 있는 오류(연결 실패, 타임아웃, 5xx, 초당 한도)는 대기 후 다시 보낸다. 재시도도 관문을 다시 통과한다.
  * 한도가 서비스 단위라 서비스마다 하나씩 둔다.
+ * <p>
+ * 동시 요청 수는 여기서 막지 않는다. 수집기가 서비스 max-concurrency 크기의 고정 풀에서 작업마다 동기 호출을
+ * 하나씩 보내고, 오케스트레이션 스레드는 병렬 단계 밖에서만 부르므로 풀 크기가 곧 상한이다(CollectorConcurrencyTest).
+ * 풀 크기와 동시 요청 수를 따로 두거나 작업 안에서 호출을 병렬로 보내게 되면 여기에 동시 실행 제한을 다시 둔다.
  */
 public class HiraCallGate {
 
 	private static final Logger log = LoggerFactory.getLogger(HiraCallGate.class);
 
-	private final Semaphore concurrency;
 	private final RateLimiter rateLimiter;
 	private final RetryTemplate retryTemplate;
 	private final LongAdder calls = new LongAdder();
@@ -35,8 +37,7 @@ public class HiraCallGate {
 	private final LongAdder callNanos = new LongAdder();
 	private final int maxAttempts;
 
-	public HiraCallGate(int maxConcurrency, RateLimiter rateLimiter, HiraProperties.Retry retry) {
-		this.concurrency = new Semaphore(maxConcurrency);
+	public HiraCallGate(RateLimiter rateLimiter, HiraProperties.Retry retry) {
 		this.rateLimiter = rateLimiter;
 		this.maxAttempts = retry.maxRetries() + 1;
 		// 지터: 동시에 실패한 요청들이 같은 시각에 다시 몰리지 않게 대기 시간을 흩뜨린다.
@@ -70,7 +71,7 @@ public class HiraCallGate {
 	}
 
 	public static HiraCallGate create(HiraProperties.ServiceSettings service, HiraProperties.Retry retry) {
-		return new HiraCallGate(service.maxConcurrency(), RateLimiter.perSecond(service.requestsPerSecond()), retry);
+		return new HiraCallGate(RateLimiter.perSecond(service.requestsPerSecond()), retry);
 	}
 
 	public <T> T call(Supplier<T> call) {
@@ -95,24 +96,19 @@ public class HiraCallGate {
 	}
 
 	private <T> T attempt(Supplier<T> call) throws InterruptedException {
-		concurrency.acquire();
+		rateLimiter.acquire();
+		calls.increment();
+		// 실제로 요청을 보내고 받는 구간만 잰다. 위의 초당 제한 대기와 재시도 백오프는 뺀다.
+		long started = System.nanoTime();
 		try {
-			rateLimiter.acquire();
-			calls.increment();
-			// 실제로 요청을 보내고 받는 구간만 잰다. 위의 동시 실행·초당 제한 대기와 재시도 백오프는 뺀다.
-			long started = System.nanoTime();
-			try {
-				return call.get();
-			} finally {
-				callNanos.add(System.nanoTime() - started);
-			}
+			return call.get();
 		} catch (HiraGatewayException e) {
 			if (e.isPerSecondLimitExceeded()) {
 				perSecondLimited.increment();
 			}
 			throw e;
 		} finally {
-			concurrency.release();
+			callNanos.add(System.nanoTime() - started);
 		}
 	}
 

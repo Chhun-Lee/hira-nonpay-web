@@ -27,7 +27,8 @@ import org.springframework.stereotype.Service;
 
 /**
  * 병원정보서비스 목록을 받아 새 STAGE 스냅샷에 적재하고, 검증 게이트를 통과하면 화면용(ACTIVE)으로 바꾼다.
- * 1페이지로 전체 건수를 본 뒤 나머지 페이지는 고정 스레드 풀(크기 = 관문 동시 실행 수)로 병렬 처리한다(동시 실행 수·초당 호출은 HiraCallGate가 제한).
+ * 1페이지로 전체 건수를 본 뒤 나머지 페이지는 고정 스레드 풀(크기 = hira.hosp-info.max-concurrency)로 병렬 처리한다.
+ * 풀 크기가 동시 요청 수의 상한이고, 초당 호출은 HiraCallGate가 제한한다.
  * 실패하면 STAGE를 FAILED로 남기고 이전 ACTIVE는 그대로 둔다. 다시 돌리면 처음부터 새로 받는다.
  */
 @Service

@@ -174,7 +174,7 @@ public class DetailCollector {
 			this.snapshotId = snapshotId;
 		}
 
-		/** 기관마다 세부정보·진료과목을 따로 작업으로 만들어 동시에 돌린다. 동시 실행 수와 초당 호출은 관문이 제한한다. */
+		/** 기관마다 세부정보·진료과목을 따로 작업으로 만들어 동시에 돌린다. 동시 요청 수는 풀 크기, 초당 호출은 관문이 제한한다. */
 		void collect(List<HospitalRef> targets) {
 			List<Callable<Void>> tasks = new ArrayList<>(targets.size() * 2);
 			for (HospitalRef target : targets) {

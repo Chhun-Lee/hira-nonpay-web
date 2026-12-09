@@ -58,7 +58,7 @@ public record HiraProperties(
 		}
 	}
 
-	/** 서비스 하나의 읽기 제한과 호출 관문(동시 실행·초당 호출) 설정 */
+	/** 서비스 하나의 읽기 제한, 동시 요청 수(수집기 고정 풀의 크기), 초당 호출(호출 관문) 설정 */
 	public interface ServiceSettings {
 
 		Duration readTimeout();
